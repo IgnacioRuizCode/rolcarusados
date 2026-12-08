@@ -43,12 +43,22 @@
   scroll-margin-top: var(--alto-navbar);
 }
 
+.home__layout {
+  display: grid;
+  gap: 2rem;
+}
+
+.home__resultados {
+  min-width: 0;
+}
+
 .home__encabezado {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
 }
 
 .home__encabezado h2 {
@@ -57,7 +67,7 @@
 
 .home__contador {
   font-size: 0.85rem;
-  color: var(--color-texto-tenue);
+  color: var(--color-texto-suave);
   white-space: nowrap;
 }
 
@@ -67,6 +77,151 @@
   color: var(--color-texto-suave);
 }
 
+/* ---------- Barra: Filtros (celular), Ordenar y Limpiar ---------- */
+.home__barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.home__boton-filtros {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: var(--color-superficie);
+  color: var(--color-plata-claro);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color var(--duracion) ease;
+}
+
+.home__boton-filtros:hover {
+  border-color: var(--color-plata-oscuro);
+}
+
+.home__insignia {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--color-plata-claro);
+  color: var(--color-fondo);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.home__orden {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.home__orden label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+  white-space: nowrap;
+}
+
+.home__orden select {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0 2.25rem 0 0.9rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-plata-oscuro) 50%),
+    linear-gradient(135deg, var(--color-plata-oscuro) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.1rem) 50%,
+    calc(100% - 0.8rem) 50%;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.home__orden select option {
+  background: var(--color-superficie);
+}
+
+.home__limpiar {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-texto-suave);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.home__limpiar:hover {
+  color: var(--color-plata-claro);
+}
+
+.home__nota {
+  margin: -0.75rem 0 1.25rem;
+  font-size: 0.8rem;
+  color: var(--color-texto-tenue);
+}
+
+/* ---------- Sin resultados ---------- */
+.home__vacio {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 4rem 1.5rem;
+  border: 1px dashed var(--color-borde);
+  border-radius: var(--radio);
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+.home__vacio-titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  color: var(--color-plata-claro);
+}
+
+.home__vacio-boton {
+  margin-top: 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 1.4rem;
+  border: 1px solid var(--color-plata-claro);
+  border-radius: 999px;
+  background: var(--color-plata-claro);
+  color: var(--color-fondo);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+/* ---------- Grilla ---------- */
 /* grid-auto-rows: 1fr → todas las filas (y por lo tanto todas las cards) miden lo mismo. */
 .home__grilla {
   display: grid;
@@ -89,11 +244,37 @@
   }
 }
 
+/* Escritorio: barra lateral de filtros + 2 columnas de cards. */
 @media (min-width: 1024px) {
   .home__hero {
     padding: calc(var(--alto-navbar) + 6rem) 0 5rem;
   }
 
+  .home__layout {
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .home__boton-filtros {
+    display: none;
+  }
+
+  .home__orden {
+    margin-left: 0;
+  }
+
+  .home__barra {
+    justify-content: flex-end;
+  }
+
+  .home__limpiar {
+    order: -1;
+    margin-right: auto;
+  }
+}
+
+/* Pantallas anchas: 3 columnas. */
+@media (min-width: 1280px) {
   .home__grilla {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.75rem;

@@ -1,22 +1,24 @@
 /**
  * Única fuente de datos de vehículos.
  * Hoy lee un JSON local; cuando haya base de datos solo cambia este archivo.
- * Las funciones son async para que la firma no cambie al pasar a una API.
+ * La carga es async para que la firma no cambie al pasar a una API;
+ * filtrar, ordenar y armar opciones son funciones puras sobre una lista.
  */
 import datos from "../data/vehiculos.json";
-import type {
-  FiltrosVehiculos,
-  Moneda,
-  OpcionesFiltros,
-  Rango,
-  TipoVehiculo,
-  Vehiculo,
+import {
+  TIPOS_VEHICULO,
+  type FiltrosVehiculos,
+  type Moneda,
+  type OpcionesFiltros,
+  type OrdenVehiculos,
+  type Rango,
+  type Vehiculo,
 } from "../types/vehiculo";
 
 const MARCA_PRINCIPAL = "Mercedes-Benz";
 
 /** Clave de comparación: sin tildes, sin mayúsculas y sin guiones/espacios extra. */
-function clave(valor: string): string {
+export function clave(valor: string): string {
   return valor
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -36,13 +38,6 @@ const vehiculos: Vehiculo[] = (datos as Vehiculo[]).map((v) => ({
   provincia: v.provincia.trim(),
 }));
 
-function enRango(valor: number, rango?: Rango): boolean {
-  if (!rango) return true;
-  if (rango.min !== undefined && valor < rango.min) return false;
-  if (rango.max !== undefined && valor >= rango.max) return false;
-  return true;
-}
-
 export async function getVehiculos(): Promise<Vehiculo[]> {
   return vehiculos;
 }
@@ -51,14 +46,28 @@ export async function getVehiculoPorId(id: number): Promise<Vehiculo | undefined
   return vehiculos.find((v) => v.id === id);
 }
 
-export async function filtrarVehiculos(filtros: FiltrosVehiculos = {}): Promise<Vehiculo[]> {
-  const { marca, tipo, provincia, anio, km, precio, incluirVendidos = true } = filtros;
+/* ------------------------------------------------------------------ */
+/* Funciones puras                                                     */
+/* ------------------------------------------------------------------ */
 
-  return vehiculos.filter((v) => {
+function enRango(valor: number, rango?: Rango): boolean {
+  if (!rango) return true;
+  if (rango.min !== undefined && valor < rango.min) return false;
+  if (rango.max !== undefined && valor > rango.max) return false;
+  return true;
+}
+
+/** Devuelve una lista nueva con los vehículos que cumplen todos los filtros. */
+export function filtrarVehiculos(lista: readonly Vehiculo[], filtros: FiltrosVehiculos = {}): Vehiculo[] {
+  const { marca, tipo, provincia, anio, km, precio, incluirVendidos = true } = filtros;
+  const claveMarca = marca ? clave(marca) : undefined;
+  const claveProvincia = provincia ? clave(provincia) : undefined;
+
+  return lista.filter((v) => {
     if (!incluirVendidos && v.estado === "vendido") return false;
-    if (marca && clave(v.marca) !== clave(marca)) return false;
+    if (claveMarca && clave(v.marca) !== claveMarca) return false;
     if (tipo && v.tipo !== tipo) return false;
-    if (provincia && clave(v.provincia) !== clave(provincia)) return false;
+    if (claveProvincia && clave(v.provincia) !== claveProvincia) return false;
     if (!enRango(v.anio, anio)) return false;
     if (!enRango(v.km, km)) return false;
     if (precio && (v.moneda !== precio.moneda || !enRango(v.precio, precio))) return false;
@@ -66,21 +75,52 @@ export async function filtrarVehiculos(filtros: FiltrosVehiculos = {}): Promise<
   });
 }
 
-/** Opciones de los filtros armadas con los valores que existen en los datos. */
-export async function getOpcionesFiltros(): Promise<OpcionesFiltros> {
-  const unicos = <T>(lista: T[]) => [...new Set(lista)];
+/**
+ * Devuelve una lista nueva ordenada.
+ * - "recientes": año más nuevo primero (no hay fecha de publicación todavía).
+ * - Por precio: ARS y USD no se comparan entre sí; se ordena dentro de cada moneda.
+ */
+export function ordenarVehiculos(lista: readonly Vehiculo[], orden: OrdenVehiculos): Vehiculo[] {
+  const porMoneda = (a: Vehiculo, b: Vehiculo) => a.moneda.localeCompare(b.moneda);
+
+  const comparar: Record<OrdenVehiculos, (a: Vehiculo, b: Vehiculo) => number> = {
+    recientes: (a, b) => b.anio - a.anio || b.id - a.id,
+    "precio-asc": (a, b) => porMoneda(a, b) || a.precio - b.precio,
+    "precio-desc": (a, b) => porMoneda(a, b) || b.precio - a.precio,
+    "km-asc": (a, b) => a.km - b.km || b.anio - a.anio,
+  };
+
+  return [...lista].sort(comparar[orden]);
+}
+
+/**
+ * Opciones de los filtros armadas con los valores que existen en la lista,
+ * sin duplicados por mayúsculas o guiones y con Mercedes-Benz primero.
+ */
+export function armarOpcionesFiltros(lista: readonly Vehiculo[]): OpcionesFiltros {
   const alfabetico = (a: string, b: string) => a.localeCompare(b, "es");
 
-  const marcas = unicos(vehiculos.map((v) => v.marca)).sort((a, b) =>
+  const unicosPorClave = (valores: string[]) => {
+    const vistos = new Map<string, string>();
+    for (const valor of valores) {
+      const texto = valor.trim();
+      if (texto && !vistos.has(clave(texto))) vistos.set(clave(texto), texto);
+    }
+    return [...vistos.values()];
+  };
+
+  const marcas = unicosPorClave(lista.map((v) => normalizarMarca(v.marca))).sort((a, b) =>
     a === MARCA_PRINCIPAL ? -1 : b === MARCA_PRINCIPAL ? 1 : alfabetico(a, b),
   );
-  const anios = vehiculos.map((v) => v.anio);
+
+  const tiposPresentes = new Set(lista.map((v) => v.tipo));
+  const monedasPresentes = new Set<Moneda>(lista.map((v) => v.moneda));
 
   return {
     marcas,
-    tipos: unicos<TipoVehiculo>(vehiculos.map((v) => v.tipo)).sort(alfabetico),
-    provincias: unicos(vehiculos.map((v) => v.provincia)).sort(alfabetico),
-    monedas: unicos<Moneda>(vehiculos.map((v) => v.moneda)).sort(alfabetico),
-    anio: { min: Math.min(...anios), max: Math.max(...anios) },
+    tipos: TIPOS_VEHICULO.filter((t) => tiposPresentes.has(t)),
+    provincias: unicosPorClave(lista.map((v) => v.provincia)).sort(alfabetico),
+    monedas: (["ARS", "USD"] as const).filter((m) => monedasPresentes.has(m)),
+    anios: [...new Set(lista.map((v) => v.anio))].sort((a, b) => b - a),
   };
 }
