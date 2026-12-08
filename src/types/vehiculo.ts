@@ -19,9 +19,12 @@ export interface Vehiculo {
   imagenes: string[];
 }
 
+export const TIPOS_VEHICULO: readonly TipoVehiculo[] = ["Auto", "Van", "Pick Up", "Camión"];
+
 /**
- * Rango numérico semiabierto: incluye `min` y excluye `max`.
- * Así dos rangos consecutivos (0–50.000 y 50.000–100.000) no se solapan en el borde.
+ * Rango numérico cerrado: incluye `min` y `max`.
+ * Los rangos consecutivos no se pisan porque arrancan en el número siguiente
+ * (0–10.000 y 10.001–30.000).
  */
 export interface Rango {
   min?: number;
@@ -34,16 +37,22 @@ export interface FiltrosVehiculos {
   provincia?: string;
   anio?: Rango;
   km?: Rango;
-  /** El precio solo se compara dentro de una misma moneda. */
+  /**
+   * Deja solo las unidades publicadas en `moneda` y, si hay `min`/`max`,
+   * compara el precio dentro de esa moneda (nunca mezcla ARS con USD).
+   */
   precio?: Rango & { moneda: Moneda };
   /** Por defecto `true`: los vendidos se muestran (marcados como tales). */
   incluirVendidos?: boolean;
 }
+
+export type OrdenVehiculos = "recientes" | "precio-asc" | "precio-desc" | "km-asc";
 
 export interface OpcionesFiltros {
   marcas: string[];
   tipos: TipoVehiculo[];
   provincias: string[];
   monedas: Moneda[];
-  anio: { min: number; max: number };
+  /** Años con unidades, del más nuevo al más viejo. */
+  anios: number[];
 }
