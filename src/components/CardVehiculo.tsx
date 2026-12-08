@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import type { Vehiculo } from "../types/vehiculo";
 import { formatearKm, formatearNumero } from "../utils/formato";
 import "./CardVehiculo.css";
@@ -11,6 +11,7 @@ interface Props {
 export default function CardVehiculo({ vehiculo }: Props) {
   const { id, marca, modelo, version, anio, km, provincia, precio, moneda, estado, imagenes } =
     vehiculo;
+  const { pathname, search } = useLocation();
   const vendido = estado === "vendido";
   const titulo = `${marca} ${modelo}`;
   // Se usa tal cual venga: ruta local (/img/...) o URL completa (https://...).
@@ -21,7 +22,12 @@ export default function CardVehiculo({ vehiculo }: Props) {
 
   return (
     <article className={`card${vendido ? " card--vendido" : ""}`}>
-      <Link to={`/vehiculo/${id}`} className="card__enlace">
+      <Link
+        to={`/vehiculo/${id}`}
+        // El detalle usa esto para volver al listado con los mismos filtros.
+        state={{ volverA: `${pathname}${search}` }}
+        className="card__enlace"
+      >
         <div className="card__foto">
           {mostrarFoto ? (
             <>
