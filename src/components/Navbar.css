@@ -1,0 +1,205 @@
+.navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    transform var(--duracion) var(--ease-suave),
+    background-color var(--duracion) ease,
+    border-color var(--duracion) ease,
+    backdrop-filter var(--duracion) ease;
+}
+
+.navbar--solida {
+  background: rgba(11, 11, 13, 0.72);
+  border-bottom-color: var(--color-borde-suave);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.navbar--oculta {
+  transform: translateY(-100%);
+}
+
+/* Si se navega con teclado, la barra nunca queda escondida. */
+.navbar--oculta:focus-within {
+  transform: none;
+}
+
+.navbar__barra {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto-navbar);
+}
+
+/* ---------- Logo (placeholder de texto) ---------- */
+.navbar__logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  text-decoration: none;
+}
+
+.navbar__logo-marca {
+  font-family: var(--fuente-titulos);
+  font-size: 1.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-plata-claro);
+}
+
+.navbar__logo-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-plata-oscuro);
+}
+
+/* ---------- Links de escritorio ---------- */
+.navbar__links {
+  display: none;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  position: relative;
+  padding-block: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--color-texto-suave);
+  transition: color var(--duracion) ease;
+}
+
+.navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--degrade-plata);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duracion) var(--ease-suave);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible,
+.navbar__link[aria-current="page"] {
+  color: var(--color-plata-claro);
+}
+
+.navbar__link:hover::after,
+.navbar__link:focus-visible::after,
+.navbar__link[aria-current="page"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- Botón hamburguesa ---------- */
+.navbar__boton {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.5rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navbar__boton-linea {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  height: 1.5px;
+  background: var(--color-plata-claro);
+  transition: transform var(--duracion) var(--ease-suave);
+}
+
+.navbar__boton-linea:nth-of-type(2) {
+  transform: translateY(-4px);
+}
+
+.navbar__boton-linea:nth-of-type(3) {
+  transform: translateY(4px);
+}
+
+.navbar__boton--abierto .navbar__boton-linea:nth-of-type(2) {
+  transform: rotate(45deg);
+}
+
+.navbar__boton--abierto .navbar__boton-linea:nth-of-type(3) {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Menú móvil ---------- */
+.navbar__fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.55);
+  visibility: hidden;
+}
+
+.navbar__panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: min(82vw, 340px);
+  height: 100dvh;
+  padding: calc(var(--alto-navbar) + 2.5rem) 2rem 2rem;
+  background: var(--color-fondo-elevado);
+  border-left: 1px solid var(--color-borde);
+  visibility: hidden;
+}
+
+.navbar__panel ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__panel-link {
+  display: block;
+  padding-block: 0.5rem;
+  font-family: var(--fuente-titulos);
+  font-size: 2.1rem;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  transition: color var(--duracion) ease;
+}
+
+.navbar__panel-link:hover,
+.navbar__panel-link:focus-visible,
+.navbar__panel-link[aria-current="page"] {
+  color: var(--color-plata-claro);
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 768px) {
+  .navbar__links {
+    display: flex;
+  }
+
+  .navbar__boton,
+  .navbar__fondo,
+  .navbar__panel {
+    display: none;
+  }
+}
