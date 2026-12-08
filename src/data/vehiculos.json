@@ -11,7 +11,21 @@
     "provincia": "Tucumán",
     "tipo": "Van",
     "estado": "disponible",
-    "imagenes": ["https://rolcarsa.com.ar/images/1000181355.jpg"]
+    "imagenes": [
+      "https://rolcarsa.com.ar/images/1000181355.jpg",
+      "https://placehold.co/1200x900/141417/c9ccd3/png?text=Sprinter%20416%0ALateral",
+      "https://placehold.co/1200x900/141417/c9ccd3/png?text=Sprinter%20416%0AInterior%20de%20carga",
+      "https://placehold.co/1200x900/141417/c9ccd3/png?text=Sprinter%20416%0ACabina"
+    ],
+    "descripcion": "Furgón de carga con techo alto, ideal para reparto urbano y regional. Unidad con service oficial al día en Rolcar y un solo dueño.",
+    "caracteristicas": [
+      "Motor 2.1 CDI de 163 CV",
+      "Caja manual de 6 velocidades",
+      "Techo elevado, 10,5 m³ de carga",
+      "Control de estabilidad adaptativo (ADAPTIVE ESP)",
+      "Aire acondicionado",
+      "Services oficiales al día"
+    ]
   },
   {
     "id": 2,
@@ -25,7 +39,18 @@
     "provincia": "Salta",
     "tipo": "Van",
     "estado": "disponible",
-    "imagenes": ["https://rolcarsa.com.ar/images/517%20Minibus%2019+1%20AT.jpg"]
+    "imagenes": [
+      "https://rolcarsa.com.ar/images/517%20Minibus%2019+1%20AT.jpg"
+    ],
+    "descripcion": "Minibús de 19 pasajeros más chofer con caja automática, pensado para turismo y transporte de personal. Interior en muy buen estado.",
+    "caracteristicas": [
+      "Capacidad 19+1 pasajeros",
+      "Caja automática de 9 velocidades",
+      "Aire acondicionado con salidas individuales",
+      "Butacas reclinables con cinturón de 3 puntos",
+      "Portaequipajes interior",
+      "Asistente de viento lateral"
+    ]
   },
   {
     "id": 3,
@@ -41,6 +66,15 @@
     "estado": "disponible",
     "imagenes": [
       "https://www.lectura-specs.es/models/renamed/detail_max/tractoras-actros-2046-ls-4x2-mercedes-benz.png"
+    ],
+    "descripcion": "Tractor de ruta 4x2 con cabina dormitorio, muy cuidado y con historial de mantenimiento en concesionario oficial.",
+    "caracteristicas": [
+      "Motor OM 471 de 460 CV",
+      "Caja automatizada PowerShift",
+      "Cabina StreamSpace con cama",
+      "Retarder de fábrica",
+      "Frenos ABS y EBS",
+      "Control de crucero predictivo"
     ]
   },
   {
@@ -57,6 +91,15 @@
     "estado": "vendido",
     "imagenes": [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT1THsCQKyb0gDtVFiQdLlGkwtnqdb9Nq--bcZ3SE8zPRoGZpVhM8odqkN&s=10"
+    ],
+    "descripcion": "Tractor 6x4 para trabajos pesados y largas distancias, preparado para doble tracción en caminos exigentes.",
+    "caracteristicas": [
+      "Motor V6 de 510 CV",
+      "Configuración 6x4",
+      "Caja automatizada PowerShift",
+      "Bloqueo de diferenciales",
+      "Cabina dormitorio",
+      "Retarder"
     ]
   },
   {
@@ -71,7 +114,18 @@
     "provincia": "Jujuy",
     "tipo": "Camión",
     "estado": "disponible",
-    "imagenes": ["https://www.mercedes-benz-trucks.com.ar/images/modelos/accelo/intro.jpg"]
+    "imagenes": [
+      "https://www.mercedes-benz-trucks.com.ar/images/modelos/accelo/intro.jpg"
+    ],
+    "descripcion": "Camión liviano con chasis largo, ágil en ciudad y económico en consumo. Listo para carrozar.",
+    "caracteristicas": [
+      "Motor OM 924 de 156 CV",
+      "Caja manual de 6 velocidades",
+      "Peso bruto total 10 t",
+      "Dirección hidráulica",
+      "Frenos ABS",
+      "Garantía de fábrica vigente"
+    ]
   },
   {
     "id": 6,
@@ -86,7 +140,19 @@
     "tipo": "Auto",
     "estado": "disponible",
     "imagenes": [
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF71Hb-lszPj_y340qjfsEh3rVnsW0BmOq1zvQvLcMppvMZecwqIAEBxk&s=10"
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF71Hb-lszPj_y340qjfsEh3rVnsW0BmOq1zvQvLcMppvMZecwqIAEBxk&s=10",
+      "https://placehold.co/1200x900/141417/c9ccd3/png?text=Clase%20A%20200%0AInterior",
+      "https://placehold.co/1200x900/141417/c9ccd3/png?text=Clase%20A%20200%0ATablero",
+      "https://placehold.co/1200x900/141417/c9ccd3/png?text=Clase%20A%20200%0ATrasera"
+    ],
+    "descripcion": "Hatchback premium con bajo kilometraje, siempre guardado en cochera y con todos los services oficiales.",
+    "caracteristicas": [
+      "Motor 1.3 turbo de 163 CV",
+      "Caja automática 7G-DCT",
+      "Sistema multimedia MBUX con pantalla de 10,25\"",
+      "Cámara de retroceso",
+      "Llantas de aleación de 17\"",
+      "Faros LED"
     ]
   },
   {
@@ -103,6 +169,15 @@
     "estado": "vendido",
     "imagenes": [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6eljHCEbaaAeXzybn-xQAmact0QaOab2llB2lQefP9eeOZSnmh-WsN3s&s=10"
+    ],
+    "descripcion": "Versión AMG Line con equipamiento completo y terminaciones deportivas.",
+    "caracteristicas": [
+      "Motor 2.0 turbo de 224 CV",
+      "Caja automática 7G-DCT",
+      "Paquete exterior e interior AMG Line",
+      "Techo panorámico",
+      "Asientos deportivos",
+      "Llantas AMG de 18\""
     ]
   },
   {
@@ -119,6 +194,15 @@
     "estado": "disponible",
     "imagenes": [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR23NnOM_KtHgB_uyrK3Z_yqWBWzCGEUg4vVHE2eq2HHDMWXJDlywUIbY7r&s=10"
+    ],
+    "descripcion": "Pick up 4x4 automática en excelente estado, ideal para campo y ciudad.",
+    "caracteristicas": [
+      "Motor 2.8 turbodiésel de 204 CV",
+      "Caja automática de 6 velocidades",
+      "Tracción 4x4 con reductora",
+      "Control de descenso en pendientes",
+      "Tapizado de cuero",
+      "7 airbags"
     ]
   },
   {
@@ -135,6 +219,15 @@
     "estado": "disponible",
     "imagenes": [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn1PsIlMv2wEqZgSHYhZi-ppETTiFsCaFAigCrmklre3cycKoXY82ZvTQ&s=10"
+    ],
+    "descripcion": "La versión más potente de la Amarok, con tracción integral permanente y gran capacidad de remolque.",
+    "caracteristicas": [
+      "Motor V6 3.0 TDI de 258 CV",
+      "Caja automática de 8 velocidades",
+      "Tracción integral 4Motion",
+      "Tapizado de cuero",
+      "Navegador",
+      "Sensores de estacionamiento delanteros y traseros"
     ]
   },
   {
@@ -151,6 +244,15 @@
     "estado": "vendido",
     "imagenes": [
       "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/Nueva-ranger/2023/models/xlt-4x2/colorizer/blanco-oxford/far-nueva-ranger-color-xlt-4x2-blanco-oxford.jpg.dam.full.high.jpg/1687455572979.jpg"
+    ],
+    "descripcion": "Pick up de la nueva generación en versión XLT, con poco uso y garantía vigente.",
+    "caracteristicas": [
+      "Motor 2.0 turbodiésel de 170 CV",
+      "Caja manual de 6 velocidades",
+      "Tracción 4x2",
+      "Pantalla táctil de 10\" con SYNC 4",
+      "Cámara de retroceso",
+      "Llantas de aleación de 17\""
     ]
   },
   {
@@ -167,6 +269,15 @@
     "estado": "disponible",
     "imagenes": [
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAtSw47Ms490rY8sRSfmOGYPIR4OrXXuaTyU8JDgIz0dyGfnoR2L2SdGqS&s=10"
+    ],
+    "descripcion": "Hatchback compacto con caja automática, muy económico y con equipamiento de la versión tope de gama.",
+    "caracteristicas": [
+      "Motor 1.6 de 115 CV",
+      "Caja automática Tiptronic de 6 velocidades",
+      "i-Cockpit con pantalla táctil",
+      "Techo panorámico",
+      "Climatizador automático",
+      "Sensores de estacionamiento"
     ]
   }
 ]
