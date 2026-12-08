@@ -36,14 +36,16 @@
 }
 
 /*
- * Celular: una columna (galería → info → descripción).
- * Escritorio: galería y descripción a la izquierda, info fija a la derecha.
+ * Celular: una columna (galería → info → financiación → descripción).
+ * Escritorio: galería, financiación y descripción a la izquierda; info fija a la derecha
+ * (el simulador no va en la columna fija porque es alto y no entraría en pantalla).
  */
 .detalle__layout {
   display: grid;
   grid-template-areas:
     "galeria"
     "info"
+    "financiacion"
     "descripcion";
   gap: 2rem;
 }
@@ -248,40 +250,10 @@
   text-underline-offset: 3px;
 }
 
-/* ---------- Financiación (reservado) ---------- */
+/* ---------- Financiación ---------- */
 .detalle__financiacion {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.15rem 1.25rem;
-  border: 1px dashed var(--color-borde);
-  border-radius: var(--radio);
-  background:
-    radial-gradient(120% 120% at 100% 0%, rgba(201, 204, 211, 0.06), transparent 60%),
-    var(--color-fondo-elevado);
-}
-
-.detalle__financiacion h2 {
-  font-size: 1.4rem;
-}
-
-.detalle__financiacion p {
-  margin-top: 0.2rem;
-  font-size: 0.85rem;
-  color: var(--color-texto-suave);
-}
-
-.detalle__proximamente {
-  flex: none;
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-plata);
+  grid-area: financiacion;
+  min-width: 0;
 }
 
 /* ---------- Descripción y características ---------- */
@@ -345,8 +317,9 @@
     grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
     grid-template-areas:
       "galeria info"
+      "financiacion info"
       "descripcion info";
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     column-gap: 3rem;
     row-gap: 3rem;
   }

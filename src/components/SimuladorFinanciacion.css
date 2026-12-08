@@ -1,0 +1,437 @@
+.simulador {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(201, 204, 211, 0.07), transparent 60%),
+    var(--color-fondo-elevado);
+}
+
+@media (min-width: 640px) {
+  .simulador {
+    padding: 2rem;
+  }
+}
+
+/* ---------- Cabecera ---------- */
+.simulador__cabecera {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.simulador__cabecera h2 {
+  font-size: clamp(1.75rem, 6vw, 2.1rem);
+}
+
+.simulador__aviso {
+  display: inline-block;
+  justify-self: start;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid rgba(214, 170, 90, 0.4);
+  border-radius: var(--radio-chico);
+  background: rgba(214, 170, 90, 0.08);
+  color: #e6c88f;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+/* ---------- Formulario ---------- */
+.simulador__form {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.simulador__grupo {
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.simulador__grupo legend,
+.simulador__anticipo-cabecera label {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-plata);
+}
+
+/* Radios con aspecto de tarjeta / botón segmentado. El input queda encima, invisible,
+   así se mantiene el comportamiento nativo con teclado (flechas, Tab, Espacio). */
+.simulador__plan,
+.simulador__plazo {
+  position: relative;
+  min-width: 0;
+}
+
+.simulador__plan input,
+.simulador__plazo input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.simulador__planes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.6rem;
+}
+
+.simulador__plan-caja {
+  display: grid;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  background: var(--color-superficie);
+  transition:
+    border-color var(--duracion) ease,
+    background-color var(--duracion) ease;
+}
+
+.simulador__plan-nombre {
+  font-weight: 600;
+}
+
+.simulador__plan-tasa {
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+.simulador__plan:hover .simulador__plan-caja {
+  border-color: #3d3d45;
+}
+
+.simulador__plan input:checked + .simulador__plan-caja {
+  border-color: var(--color-plata-claro);
+  background: rgba(238, 240, 244, 0.06);
+  box-shadow: 0 0 0 1px var(--color-plata-claro) inset;
+}
+
+.simulador__plan input:focus-visible + .simulador__plan-caja,
+.simulador__plazo input:focus-visible + span {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+.simulador__plazos {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 0.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: var(--color-superficie);
+}
+
+.simulador__plazo span {
+  display: block;
+  padding: 0.55rem 0.25rem;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-texto-suave);
+  transition:
+    background-color var(--duracion) ease,
+    color var(--duracion) ease;
+}
+
+.simulador__plazo input:checked + span {
+  background: var(--color-plata-claro);
+  color: var(--color-fondo);
+}
+
+.simulador__plazo .simulador__plazo-unidad {
+  display: inline;
+  padding: 0;
+  font-weight: 500;
+  color: inherit;
+  background: none;
+}
+
+@media (max-width: 380px) {
+  .simulador__plazo-unidad {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+}
+
+/* ---------- Anticipo ---------- */
+.simulador__anticipo-cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.simulador__porcentaje {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador__monto {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  background: var(--color-superficie);
+  transition: border-color var(--duracion) ease;
+}
+
+.simulador__monto:focus-within {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 1px;
+}
+
+.simulador__monto--error {
+  border-color: #c96a6a;
+}
+
+.simulador__monto-moneda {
+  padding-left: 0.9rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-plata-oscuro);
+}
+
+.simulador__monto input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.9rem;
+  padding: 0 0.9rem 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.simulador__monto input:focus-visible {
+  outline: none;
+}
+
+/* Deslizador: pista con la parte recorrida en plata (--progreso lo pone el componente). */
+.simulador__deslizador {
+  --alto-pista: 4px;
+  width: 100%;
+  height: 2.25rem;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+}
+
+.simulador__deslizador::-webkit-slider-runnable-track {
+  height: var(--alto-pista);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-plata) 0 var(--progreso, 0%),
+    var(--color-borde) var(--progreso, 0%) 100%
+  );
+}
+
+.simulador__deslizador::-moz-range-track {
+  height: var(--alto-pista);
+  border-radius: 999px;
+  background: var(--color-borde);
+}
+
+.simulador__deslizador::-moz-range-progress {
+  height: var(--alto-pista);
+  border-radius: 999px;
+  background: var(--color-plata);
+}
+
+.simulador__deslizador::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: calc((var(--alto-pista) - 1.35rem) / 2);
+  border: 3px solid var(--color-fondo-elevado);
+  border-radius: 50%;
+  background: var(--color-plata-claro);
+  box-shadow: 0 0 0 1px var(--color-plata-claro);
+}
+
+.simulador__deslizador::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 3px solid var(--color-fondo-elevado);
+  border-radius: 50%;
+  background: var(--color-plata-claro);
+  box-shadow: 0 0 0 1px var(--color-plata-claro);
+}
+
+.simulador__deslizador:focus-visible {
+  outline: none;
+}
+
+.simulador__deslizador:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 1px var(--color-plata-claro),
+    0 0 0 5px rgba(238, 240, 244, 0.35);
+}
+
+.simulador__deslizador:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 1px var(--color-plata-claro),
+    0 0 0 5px rgba(238, 240, 244, 0.35);
+}
+
+.simulador__rango {
+  font-size: 0.78rem;
+  color: var(--color-texto-tenue);
+}
+
+.simulador__rango--error {
+  color: #e59a9a;
+}
+
+/* ---------- Resultado ---------- */
+.simulador__resultado {
+  padding: 1.35rem 1.25rem;
+  border-radius: var(--radio);
+  background: var(--color-fondo);
+  border: 1px solid var(--color-borde-suave);
+}
+
+.simulador__cuota-etiqueta {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+}
+
+.simulador__cuota {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.simulador__cuota-moneda {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-plata-oscuro);
+}
+
+.simulador__cuota-monto {
+  font-size: clamp(2.25rem, 10vw, 3rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  background: var(--degrade-plata);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.simulador__cuota-sufijo {
+  font-size: 0.95rem;
+  color: var(--color-texto-suave);
+}
+
+.simulador__detalle {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin: 1.25rem 0 0;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--color-borde-suave);
+}
+
+.simulador__detalle dt {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+}
+
+.simulador__detalle dd {
+  margin: 0.2rem 0 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.simulador__invalido {
+  color: var(--color-texto-suave);
+}
+
+/* ---------- Consulta y legales ---------- */
+.simulador__consultar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--color-plata-claro);
+  color: var(--color-fondo);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--duracion) ease,
+    transform var(--duracion) var(--ease-suave);
+}
+
+.simulador__consultar:hover {
+  background: #fff;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .simulador__consultar:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.simulador__legal {
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--color-texto-tenue);
+}
+
+@media (min-width: 640px) {
+  .simulador__detalle {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* En escritorio el simulador comparte columna con la galería: 2 × 2 se lee mejor. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .simulador__detalle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
