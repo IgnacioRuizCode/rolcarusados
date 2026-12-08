@@ -16,7 +16,10 @@ export interface Vehiculo {
   provincia: string;
   tipo: TipoVehiculo;
   estado: EstadoVehiculo;
+  /** Fotos en orden: la primera es la principal (card y galería). */
   imagenes: string[];
+  descripcion?: string;
+  caracteristicas?: string[];
 }
 
 export const TIPOS_VEHICULO: readonly TipoVehiculo[] = ["Auto", "Van", "Pick Up", "Camión"];
