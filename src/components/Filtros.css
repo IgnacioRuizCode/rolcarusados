@@ -1,0 +1,418 @@
+/*
+ * Celular: panel que se desliza desde la izquierda (diálogo).
+ * Escritorio (≥1024px): barra lateral fija con position: sticky.
+ */
+
+/* ---------- Fondo oscuro detrás del panel (solo celular) ---------- */
+.filtros-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duracion) ease,
+    visibility 0s linear var(--duracion);
+}
+
+.filtros-fondo--visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--duracion) ease;
+}
+
+/* ---------- Panel ---------- */
+.filtros {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  width: min(88vw, 380px);
+  height: 100dvh;
+  background: var(--color-fondo-elevado);
+  border-right: 1px solid var(--color-borde);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--duracion) var(--ease-suave),
+    visibility 0s linear var(--duracion);
+}
+
+.filtros--abierto {
+  transform: none;
+  visibility: visible;
+  transition: transform var(--duracion) var(--ease-suave);
+}
+
+.filtros__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--color-borde-suave);
+}
+
+.filtros__titulo {
+  flex: 1;
+  font-size: 1.75rem;
+}
+
+.filtros__limpiar-texto {
+  display: none;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-texto-suave);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.filtros__limpiar-texto:hover {
+  color: var(--color-plata-claro);
+}
+
+.filtros__cerrar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-plata-claro);
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.filtros__cerrar:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.filtros__cuerpo {
+  display: grid;
+  gap: 1.35rem;
+  flex: 1;
+  align-content: start;
+  padding: 1.25rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- Campos ---------- */
+.filtros__grupo {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filtros__grupo legend,
+.filtros__campo > label {
+  display: block;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+}
+
+.filtros__grupo legend {
+  margin-bottom: 0.75rem;
+  color: var(--color-plata);
+}
+
+.filtros__campo {
+  min-width: 0;
+}
+
+.filtros__par {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.filtros select,
+.filtros__monto {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color var(--duracion) ease;
+}
+
+.filtros select {
+  appearance: none;
+  padding: 0 2.25rem 0 0.85rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-plata-oscuro) 50%),
+    linear-gradient(135deg, var(--color-plata-oscuro) 50%, transparent 50%);
+  background-position:
+    calc(100% - 1.05rem) 50%,
+    calc(100% - 0.75rem) 50%;
+  background-size: 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+.filtros select option {
+  background: var(--color-superficie);
+  color: var(--color-texto);
+}
+
+.filtros select:hover,
+.filtros__monto:hover {
+  border-color: #3d3d45;
+}
+
+.filtros select:focus-visible {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 1px;
+}
+
+/* Monto con prefijo de moneda */
+.filtros__monto {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.filtros__monto:focus-within {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 1px;
+}
+
+.filtros__monto-moneda {
+  padding-left: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-plata-oscuro);
+}
+
+.filtros__monto input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: 2.6rem;
+  padding: 0 0.75rem 0 0.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.filtros__monto input:focus-visible {
+  outline: none;
+}
+
+.filtros__monto input::placeholder {
+  color: var(--color-texto-tenue);
+}
+
+.filtros__monto:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.filtros__ayuda {
+  font-size: 0.8rem;
+  color: var(--color-texto-tenue);
+}
+
+/* Selector de moneda segmentado */
+.filtros__monedas {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 0.25rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  background: var(--color-superficie);
+}
+
+.filtros__moneda {
+  position: relative;
+  cursor: pointer;
+}
+
+.filtros__moneda input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.filtros__moneda span {
+  display: block;
+  padding: 0.45rem 0.5rem;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-texto-suave);
+  transition:
+    background-color var(--duracion) ease,
+    color var(--duracion) ease;
+}
+
+.filtros__moneda input:checked + span {
+  background: var(--color-plata-claro);
+  color: var(--color-fondo);
+}
+
+.filtros__moneda input:focus-visible + span {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* Interruptor "Ocultar vendidos" */
+.filtros__interruptor {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  background: var(--color-superficie);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filtros__interruptor input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.filtros__interruptor-pista {
+  position: relative;
+  flex: none;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--color-borde);
+  transition: background-color var(--duracion) ease;
+}
+
+.filtros__interruptor-pista::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--color-texto-suave);
+  transition:
+    transform var(--duracion) var(--ease-suave),
+    background-color var(--duracion) ease;
+}
+
+.filtros__interruptor input:checked ~ .filtros__interruptor-pista {
+  background: var(--color-plata);
+}
+
+.filtros__interruptor input:checked ~ .filtros__interruptor-pista::after {
+  transform: translateX(1.1rem);
+  background: var(--color-fondo);
+}
+
+.filtros__interruptor:has(input:focus-visible) {
+  outline: 2px solid var(--color-foco);
+  outline-offset: 2px;
+}
+
+/* ---------- Pie del panel (solo celular) ---------- */
+.filtros__pie {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-borde-suave);
+}
+
+.filtros__boton {
+  min-height: 2.9rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--color-plata-claro);
+  border-radius: 999px;
+  background: var(--color-plata-claro);
+  color: var(--color-fondo);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.filtros__boton--secundario {
+  border-color: var(--color-borde);
+  background: transparent;
+  color: var(--color-plata-claro);
+}
+
+.filtros__boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Escritorio: barra lateral sticky ---------- */
+@media (min-width: 1024px) {
+  .filtros-fondo {
+    display: none;
+  }
+
+  .filtros {
+    position: sticky;
+    align-self: start;
+    top: calc(var(--alto-navbar) + 1.5rem);
+    z-index: auto;
+    width: auto;
+    height: auto;
+    max-height: calc(100vh - var(--alto-navbar) - 3rem);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .filtros__limpiar-texto {
+    display: inline-block;
+  }
+
+  .filtros__cerrar,
+  .filtros__pie {
+    display: none;
+  }
+}
