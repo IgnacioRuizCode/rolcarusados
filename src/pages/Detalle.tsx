@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import Galeria from "../components/Galeria";
+import SimuladorFinanciacion from "../components/SimuladorFinanciacion";
 import { getVehiculoPorId } from "../services/vehiculosService";
 import type { Vehiculo } from "../types/vehiculo";
 import { EMAIL_CONTACTO, WHATSAPP_NUMERO } from "../config/contacto";
@@ -10,6 +11,7 @@ import {
   linkMailto,
   linkWhatsapp,
   mensajeWhatsapp,
+  nombreCompleto,
 } from "../utils/contacto";
 import { formatearKm, formatearNumero } from "../utils/formato";
 import "./Detalle.css";
@@ -132,14 +134,18 @@ function FichaVehiculo({ vehiculo, volver }: { vehiculo: Vehiculo; volver: strin
 
           <Contacto vehiculo={vehiculo} urlPublicacion={urlPublicacion} />
 
-          <section className="detalle__financiacion" aria-labelledby="titulo-financiacion">
-            <div>
-              <h2 id="titulo-financiacion">Simulación de financiación</h2>
-              <p>Calculá anticipo y cuotas para esta unidad.</p>
-            </div>
-            <span className="detalle__proximamente">Próximamente</span>
-          </section>
         </div>
+
+        {!vendido && Number.isFinite(precio) && precio > 0 && (
+          <div className="detalle__financiacion">
+            <SimuladorFinanciacion
+              precio={precio}
+              moneda={moneda}
+              nombreVehiculo={nombreCompleto(vehiculo)}
+              urlPublicacion={urlPublicacion}
+            />
+          </div>
+        )}
 
         {Boolean(vehiculo.descripcion || vehiculo.caracteristicas?.length) && (
           <div className="detalle__descripcion">

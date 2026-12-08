@@ -33,3 +33,23 @@ export function linkWhatsapp(numero: string, mensaje: string): string {
 export function linkMailto(email: string, asunto: string, cuerpo: string): string {
   return `mailto:${email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
 }
+
+export interface DatosSimulacion {
+  plan: string;
+  tna: number;
+  moneda: string;
+  anticipo: string;
+  plazoMeses: number;
+  cuota: string;
+}
+
+/** Mensaje de consulta por financiación con la simulación elegida (montos ya formateados). */
+export function mensajeFinanciacion(nombreVehiculo: string, urlPublicacion: string, s: DatosSimulacion): string {
+  const tna = s.tna.toLocaleString("es-AR");
+  return [
+    `Hola, quiero consultar por la financiación del ${nombreVehiculo} publicado en Rolcar Usados: ${urlPublicacion}`,
+    "",
+    `Simulé: ${s.plan} (TNA ${tna} %), anticipo de ${s.moneda} ${s.anticipo} y ${s.plazoMeses} cuotas de ${s.moneda} ${s.cuota}.`,
+    "¿Me pasan las condiciones reales?",
+  ].join("\n");
+}
