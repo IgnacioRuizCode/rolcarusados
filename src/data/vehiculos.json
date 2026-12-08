@@ -11,21 +11,21 @@
     "provincia": "Tucumán",
     "tipo": "Van",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": ["https://rolcarsa.com.ar/images/1000181355.jpg"]
   },
   {
     "id": 2,
     "marca": "Mercedes-Benz",
-    "modelo": "Sprinter",
-    "version": "515 CDI Combi 19+1",
-    "anio": 2020,
-    "km": 142000,
-    "precio": 62000000,
+    "modelo": "Sprinter Combi",
+    "version": "Minibús 517 19+1 AT",
+    "anio": 2023,
+    "km": 85000,
+    "precio": 98000000,
     "moneda": "ARS",
     "provincia": "Salta",
     "tipo": "Van",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": ["https://rolcarsa.com.ar/images/517%20Minibus%2019+1%20AT.jpg"]
   },
   {
     "id": 3,
@@ -39,7 +39,9 @@
     "provincia": "Tucumán",
     "tipo": "Camión",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": [
+      "https://www.lectura-specs.es/models/renamed/detail_max/tractoras-actros-2046-ls-4x2-mercedes-benz.png"
+    ]
   },
   {
     "id": 4,
@@ -53,7 +55,9 @@
     "provincia": "Santiago del Estero",
     "tipo": "Camión",
     "estado": "vendido",
-    "imagenes": []
+    "imagenes": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT1THsCQKyb0gDtVFiQdLlGkwtnqdb9Nq--bcZ3SE8zPRoGZpVhM8odqkN&s=10"
+    ]
   },
   {
     "id": 5,
@@ -67,24 +71,10 @@
     "provincia": "Jujuy",
     "tipo": "Camión",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": ["https://www.mercedes-benz-trucks.com.ar/images/modelos/accelo/intro.jpg"]
   },
   {
     "id": 6,
-    "marca": "Mercedes-Benz",
-    "modelo": "Accelo",
-    "version": "815 Chasis",
-    "anio": 2018,
-    "km": 198000,
-    "precio": 43000000,
-    "moneda": "ARS",
-    "provincia": "Tucumán",
-    "tipo": "Camión",
-    "estado": "disponible",
-    "imagenes": []
-  },
-  {
-    "id": 7,
     "marca": "Mercedes-Benz",
     "modelo": "Clase A",
     "version": "A 200 Progressive",
@@ -95,10 +85,12 @@
     "provincia": "Tucumán",
     "tipo": "Auto",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQF71Hb-lszPj_y340qjfsEh3rVnsW0BmOq1zvQvLcMppvMZecwqIAEBxk&s=10"
+    ]
   },
   {
-    "id": 8,
+    "id": 7,
     "marca": "Mercedes-Benz",
     "modelo": "Clase A",
     "version": "A 250 AMG Line",
@@ -109,10 +101,12 @@
     "provincia": "Salta",
     "tipo": "Auto",
     "estado": "vendido",
-    "imagenes": []
+    "imagenes": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6eljHCEbaaAeXzybn-xQAmact0QaOab2llB2lQefP9eeOZSnmh-WsN3s&s=10"
+    ]
   },
   {
-    "id": 9,
+    "id": 8,
     "marca": "Toyota",
     "modelo": "Hilux",
     "version": "2.8 SRX 4x4 AT",
@@ -123,10 +117,12 @@
     "provincia": "Jujuy",
     "tipo": "Pick Up",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR23NnOM_KtHgB_uyrK3Z_yqWBWzCGEUg4vVHE2eq2HHDMWXJDlywUIbY7r&s=10"
+    ]
   },
   {
-    "id": 10,
+    "id": 9,
     "marca": "Volkswagen",
     "modelo": "Amarok",
     "version": "V6 Extreme 4Motion",
@@ -137,24 +133,28 @@
     "provincia": "Santiago del Estero",
     "tipo": "Pick Up",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn1PsIlMv2wEqZgSHYhZi-ppETTiFsCaFAigCrmklre3cycKoXY82ZvTQ&s=10"
+    ]
   },
   {
-    "id": 11,
+    "id": 10,
     "marca": "Ford",
     "modelo": "Ranger",
-    "version": "3.2 XLT 4x2 MT",
-    "anio": 2017,
-    "km": 165000,
-    "precio": 27500000,
+    "version": "XLT 2.0 4x2",
+    "anio": 2023,
+    "km": 48000,
+    "precio": 38500000,
     "moneda": "ARS",
     "provincia": "Salta",
     "tipo": "Pick Up",
     "estado": "vendido",
-    "imagenes": []
+    "imagenes": [
+      "https://www.ford.com.ar/content/dam/Ford/website-assets/latam/ar/nameplate/Nueva-ranger/2023/models/xlt-4x2/colorizer/blanco-oxford/far-nueva-ranger-color-xlt-4x2-blanco-oxford.jpg.dam.full.high.jpg/1687455572979.jpg"
+    ]
   },
   {
-    "id": 12,
+    "id": 11,
     "marca": "Peugeot",
     "modelo": "208",
     "version": "1.6 Feline Tiptronic",
@@ -165,6 +165,8 @@
     "provincia": "Tucumán",
     "tipo": "Auto",
     "estado": "disponible",
-    "imagenes": []
+    "imagenes": [
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAtSw47Ms490rY8sRSfmOGYPIR4OrXXuaTyU8JDgIz0dyGfnoR2L2SdGqS&s=10"
+    ]
   }
 ]
