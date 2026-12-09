@@ -1,0 +1,96 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  /* Por encima de la navbar (50), el panel de filtros (61) y el enlace "Saltar al contenido" (100). */
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: var(--color-fondo);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.loader__escena {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.loader__estrella {
+  position: relative;
+  width: clamp(88px, 26vw, 120px);
+  aspect-ratio: 121 / 120;
+  /* Oculta hasta que arranca la animación (en movimiento reducido se muestra ya). */
+  visibility: hidden;
+}
+
+.loader__estrella img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Las dos mitades son la misma imagen, recortada; aparecen recién al partirse. */
+.loader__mitad {
+  visibility: hidden;
+}
+
+.loader__mitad--izq {
+  clip-path: inset(0 50% 0 0);
+}
+
+.loader__mitad--der {
+  clip-path: inset(0 0 0 50%);
+}
+
+.loader__nombre {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  text-align: center;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+.loader__razon {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 7vw, 2.75rem);
+  line-height: 1.1;
+  color: var(--color-plata-claro);
+}
+
+.loader__division {
+  margin: 0.4rem 0 0;
+  font-family: var(--fuente-texto);
+  font-size: clamp(0.62rem, 2.4vw, 0.75rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  /* El letter-spacing agrega aire al final: se compensa para que quede centrado. */
+  padding-left: 0.32em;
+  color: var(--color-texto-suave);
+}
+
+/* Movimiento reducido: estrella arriba y nombre abajo, todo visible desde el principio. */
+@media (prefers-reduced-motion: reduce) {
+  .loader__escena {
+    gap: 1.25rem;
+  }
+
+  .loader__estrella,
+  .loader__nombre {
+    visibility: visible;
+  }
+
+  .loader__nombre {
+    position: static;
+    translate: none;
+  }
+}

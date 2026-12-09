@@ -67,7 +67,7 @@ Cuando se pase a base de datos real, solo debe cambiar `vehiculosService.ts`. Lo
 - Teléfono, WhatsApp y mail van en variables de entorno (`.env`, con un `.env.example` versionado). No hardcodear números ni mails.
 - Textos de la interfaz en español rioplatense, sin restos en inglés.
 - Diseño: elegante, llamativo y pensado primero para celular. Cards parejas, buena tipografía, animaciones cuidadas sin ser pesadas, y respetar `prefers-reduced-motion`.
-- El loader dura 1 o 2 segundos y se muestra una sola vez por sesión.
+- El loader dura unos 3,2 s (giro y corte de la estrella + ~1 s de lectura del nombre + salida), se puede saltear con clic, toque o Escape y se muestra una sola vez por sesión.
 - Logos de Mercedes-Benz y Rolcar: usar solo los archivos oficiales que provea el cliente (SVG si es posible). Fotos de unidades reales cuando estén disponibles.
 - Accesibilidad básica: `alt` en imágenes, foco visible, contraste suficiente.
 
