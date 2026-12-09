@@ -1,0 +1,62 @@
+/*
+ * Tamaños con clamp(): en 320 px el conjunto mide ~190 px y entra junto al botón del menú.
+ */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.55rem, 2.6vw, 0.85rem);
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+/*
+ * La estrella es cromada (gris claro y oscuro). brightness(1.35) aclara las caras
+ * oscuras: contraste mediano 9,4:1 sobre la navbar sólida y 6,9:1 sobre el video.
+ */
+.logo__estrella {
+  flex: none;
+  width: auto;
+  height: clamp(30px, 9vw, 40px);
+  filter: brightness(1.35) drop-shadow(0 1px 6px rgba(0, 0, 0, 0.45));
+}
+
+.logo__separador {
+  flex: none;
+  width: 1px;
+  height: clamp(26px, 8vw, 34px);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(238, 240, 244, 0.45) 20%,
+    rgba(238, 240, 244, 0.45) 80%,
+    transparent
+  );
+}
+
+.logo__nombre {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+  line-height: 1;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.logo__razon-social {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.1rem, 5vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--color-plata-claro);
+  white-space: nowrap;
+}
+
+.logo__division {
+  font-family: var(--fuente-texto);
+  font-size: clamp(0.5rem, 2.2vw, 0.62rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.18em, 1vw, 0.3em);
+  text-transform: uppercase;
+  color: var(--color-plata);
+  white-space: nowrap;
+}

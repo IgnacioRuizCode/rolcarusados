@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CardVehiculo from "../components/CardVehiculo";
 import Filtros from "../components/Filtros";
+import VideoPortada from "../components/VideoPortada";
 import {
   armarOpcionesFiltros,
   filtrarVehiculos,
@@ -142,8 +143,9 @@ export default function Home() {
   return (
     <>
       <section className="home__hero">
-        <div className="contenedor">
-          <p className="home__sobretitulo">Concesionario oficial Mercedes-Benz · Tucumán</p>
+        <VideoPortada />
+        <div className="home__hero-contenido contenedor">
+          <p className="home__sobretitulo">Concesionario oficial Mercedes-Benz</p>
           <h1 className="home__titulo">
             Usados <em>seleccionados</em>
           </h1>

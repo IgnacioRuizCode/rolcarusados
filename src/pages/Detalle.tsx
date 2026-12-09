@@ -5,6 +5,7 @@ import SimuladorFinanciacion from "../components/SimuladorFinanciacion";
 import { getVehiculoPorId } from "../services/vehiculosService";
 import type { Vehiculo } from "../types/vehiculo";
 import { EMAIL_CONTACTO, WHATSAPP_NUMERO } from "../config/contacto";
+import { MARCA } from "../config/marca";
 import {
   asuntoMail,
   cuerpoMail,
@@ -16,7 +17,7 @@ import {
 import { formatearKm, formatearNumero } from "../utils/formato";
 import "./Detalle.css";
 
-const TITULO_SITIO = "Rolcar Usados · Mercedes-Benz Tucumán";
+const TITULO_SITIO = MARCA.tituloSitio;
 
 interface Resultado {
   id: string;
