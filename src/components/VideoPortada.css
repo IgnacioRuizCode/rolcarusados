@@ -18,6 +18,20 @@
   object-position: center;
 }
 
+/* Autoplay bloqueado: el video queda invisible (pero montado, para reintentar al tocar)
+   y se ve el poster que está debajo. */
+.video-portada__medio--oculto {
+  opacity: 0;
+}
+
+/* Sin controles nativos: en iPhone, con el autoplay bloqueado, Safari muestra
+   un botón de reproducir encima del video. */
+.video-portada video::-webkit-media-controls-start-playback-button,
+.video-portada video::-webkit-media-controls {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
 /* Si el poster no existe (404), que no aparezca el ícono de imagen rota. */
 img.video-portada__medio {
   color: transparent;

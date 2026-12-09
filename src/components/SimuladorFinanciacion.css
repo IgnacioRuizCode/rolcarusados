@@ -348,10 +348,17 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums;
-  background: var(--degrade-plata);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Base sólida y clara: se ve aunque el navegador no soporte o altere el degradé. */
+  color: var(--color-plata-claro);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .simulador__cuota-monto {
+    background: var(--degrade-plata);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .simulador__cuota-sufijo {

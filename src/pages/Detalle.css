@@ -127,15 +127,23 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.1;
-  background: var(--degrade-plata);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Base sólida y clara: se ve aunque el navegador no soporte o altere el degradé. */
+  color: var(--color-plata-claro);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .detalle__monto {
+    background: var(--degrade-plata);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .detalle__precio--vendido .detalle__monto {
   background: none;
   color: var(--color-texto-tenue);
+  -webkit-text-fill-color: currentcolor;
 }
 
 /* ---------- Ficha ---------- */

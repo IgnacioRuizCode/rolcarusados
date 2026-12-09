@@ -175,10 +175,17 @@
   font-size: 1.4rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  background: var(--degrade-plata);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Base sólida y clara: se ve aunque el navegador no soporte o altere el degradé. */
+  color: var(--color-plata-claro);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .card__monto {
+    background: var(--degrade-plata);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 /* ---------- Vendido ---------- */
@@ -194,6 +201,7 @@
 .card--vendido .card__monto {
   background: none;
   color: var(--color-texto-tenue);
+  -webkit-text-fill-color: currentcolor;
 }
 
 /* ---------- Hover (solo con puntero real) ---------- */
