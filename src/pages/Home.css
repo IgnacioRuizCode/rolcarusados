@@ -33,10 +33,17 @@
 
 .home__titulo em {
   font-style: italic;
-  background: var(--degrade-plata);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  /* Base sólida y clara: se ve aunque el navegador no soporte o altere el degradé. */
+  color: var(--color-plata-claro);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .home__titulo em {
+    background: var(--degrade-plata);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .home__bajada {
