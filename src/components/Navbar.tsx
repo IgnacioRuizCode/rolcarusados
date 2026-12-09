@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import gsap from "gsap";
+import Logo from "./Logo";
 import { usePrefiereMenosMovimiento } from "../hooks/usePrefiereMenosMovimiento";
 import "./Navbar.css";
 
@@ -131,10 +132,7 @@ export default function Navbar() {
   return (
     <header ref={raizRef} className={clases}>
       <nav className="navbar__barra contenedor" aria-label="Principal">
-        <Link to="/" className="navbar__logo" onClick={cerrarMenu}>
-          <span className="navbar__logo-marca">Rolcar</span>
-          <span className="navbar__logo-sub">Usados</span>
-        </Link>
+        <Logo onClick={cerrarMenu} />
 
         <ul className="navbar__links">
           {ENLACES.map((enlace) => (
