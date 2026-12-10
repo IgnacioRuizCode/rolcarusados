@@ -2,6 +2,13 @@
   padding-block: calc(var(--alto-navbar) + 1.5rem) 5rem;
 }
 
+/* En celular deja lugar para la barra fija de contacto (BarraContacto.css). */
+@media (max-width: 767px) {
+  .detalle {
+    padding-bottom: calc(5rem + var(--alto-barra-contacto) + env(safe-area-inset-bottom));
+  }
+}
+
 .detalle__cargando {
   padding: 6rem 0;
   text-align: center;
@@ -183,64 +190,9 @@
   gap: 0.75rem;
 }
 
-.detalle__botones {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.detalle__boton {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  padding: 0 1.5rem;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color var(--duracion) ease,
-    border-color var(--duracion) ease,
-    transform var(--duracion) var(--ease-suave);
-}
-
-.detalle__boton--principal {
-  background: var(--color-plata-claro);
-  color: var(--color-fondo);
-}
-
-.detalle__boton--principal:hover:not(:disabled) {
-  background: #fff;
-}
-
-.detalle__boton--secundario {
-  border-color: var(--color-borde);
-  background: transparent;
-  color: var(--color-plata-claro);
-}
-
-.detalle__boton--secundario:hover:not(:disabled) {
-  border-color: var(--color-plata-oscuro);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .detalle__boton:hover:not(:disabled) {
-    transform: translateY(-1px);
-  }
-}
-
-.detalle__boton:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
 .detalle__vendido {
   padding: 0.8rem 1rem;
+  line-height: 1.5;
   border: 1px solid rgba(179, 58, 58, 0.5);
   border-radius: var(--radio-chico);
   background: rgba(179, 58, 58, 0.12);
@@ -301,10 +253,6 @@
 }
 
 @media (min-width: 640px) {
-  .detalle__botones {
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  }
-
   .detalle__datos {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -342,7 +290,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .detalle__botones {
+  /* Columna angosta: un botón debajo del otro. */
+  .detalle__botones .botones-contacto__acciones {
     grid-template-columns: 1fr;
   }
 }
