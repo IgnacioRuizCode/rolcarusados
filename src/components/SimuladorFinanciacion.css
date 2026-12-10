@@ -395,35 +395,6 @@
 }
 
 /* ---------- Consulta y legales ---------- */
-.simulador__consultar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 3.25rem;
-  padding: 0 1.5rem;
-  border-radius: 999px;
-  background: var(--color-plata-claro);
-  color: var(--color-fondo);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-decoration: none;
-  transition:
-    background-color var(--duracion) ease,
-    transform var(--duracion) var(--ease-suave);
-}
-
-.simulador__consultar:hover {
-  background: #fff;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .simulador__consultar:hover {
-    transform: translateY(-1px);
-  }
-}
-
 .simulador__legal {
   font-size: 0.75rem;
   line-height: 1.55;

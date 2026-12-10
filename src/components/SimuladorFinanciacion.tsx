@@ -1,22 +1,20 @@
 import { useId, useState, type CSSProperties } from "react";
-import type { Moneda } from "../types/vehiculo";
+import type { Vehiculo } from "../types/vehiculo";
 import {
   AVISO_VALORES_EJEMPLO,
   CONFIG_FINANCIACION,
   TEXTO_LEGAL_SIMULACION,
   type PlanFinanciacion,
 } from "../config/financiacion";
-import { WHATSAPP_NUMERO } from "../config/contacto";
 import { calcularCuota, rangoAnticipo } from "../utils/financiacion";
-import { linkWhatsapp, mensajeFinanciacion } from "../utils/contacto";
+import { mensajeConsultaFinanciacion } from "../utils/mensajes";
 import { formatearNumero } from "../utils/formato";
+import BotonesContacto from "./BotonesContacto";
 import "./SimuladorFinanciacion.css";
 
 interface Props {
-  precio: number;
-  moneda: Moneda;
-  /** Para el mensaje de WhatsApp: "Mercedes-Benz Sprinter 416 CDI 2022". */
-  nombreVehiculo: string;
+  vehiculo: Vehiculo;
+  /** Link a la publicación, para el mensaje de consulta. */
   urlPublicacion: string;
 }
 
@@ -34,7 +32,8 @@ const leerMonto = (texto: string): number | undefined => {
   return digitos ? Number(digitos) : undefined;
 };
 
-export default function SimuladorFinanciacion({ precio, moneda, nombreVehiculo, urlPublicacion }: Props) {
+export default function SimuladorFinanciacion({ vehiculo, urlPublicacion }: Props) {
+  const { precio, moneda } = vehiculo;
   const id = useId();
   const { minimo, maximo } = rangoAnticipo(precio);
 
@@ -81,20 +80,16 @@ export default function SimuladorFinanciacion({ precio, moneda, nombreVehiculo, 
   const porcentaje = Math.round((anticipo / precio) * 100);
   const tnaTexto = `${tna.toLocaleString("es-AR")} %`;
 
-  const linkConsulta =
-    WHATSAPP_NUMERO && resultado.valido
-      ? linkWhatsapp(
-          WHATSAPP_NUMERO,
-          mensajeFinanciacion(nombreVehiculo, urlPublicacion, {
-            plan: plan.nombre,
-            tna,
-            moneda,
-            anticipo: formatearNumero(anticipo),
-            plazoMeses: plazo,
-            cuota: formatearNumero(resultado.cuota),
-          }),
-        )
-      : undefined;
+  const consulta = resultado.valido
+    ? mensajeConsultaFinanciacion(vehiculo, urlPublicacion, {
+        plan: plan.nombre,
+        tna,
+        anticipo,
+        anticipoPct: porcentaje,
+        plazoMeses: plazo,
+        cuota: resultado.cuota,
+      })
+    : undefined;
 
   return (
     <section className="simulador" aria-labelledby={`${id}-titulo`}>
@@ -234,10 +229,13 @@ export default function SimuladorFinanciacion({ precio, moneda, nombreVehiculo, 
         )}
       </div>
 
-      {linkConsulta && (
-        <a className="simulador__consultar" href={linkConsulta} target="_blank" rel="noopener noreferrer">
-          Consultar financiación por WhatsApp
-        </a>
+      {consulta && (
+        <BotonesContacto
+          mensaje={consulta}
+          textoWhatsApp="Consultar financiación por WhatsApp"
+          textoMail="Consultar financiación por mail"
+          contexto={`con el plan ${plan.nombre} a ${plazo} meses`}
+        />
       )}
 
       <p className="simulador__legal">{TEXTO_LEGAL_SIMULACION}</p>
