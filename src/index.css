@@ -161,6 +161,10 @@ main {
   display: block;
 }
 
+main:focus {
+  outline: none;
+}
+
 /* ---------- Páginas simples (placeholders y 404) ---------- */
 .pagina-simple {
   display: grid;
@@ -186,6 +190,12 @@ main {
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--color-plata-oscuro);
+}
+
+.pagina-simple__contacto {
+  width: 100%;
+  max-width: 34rem;
+  margin-top: 0.5rem;
 }
 
 .pagina-simple__volver {

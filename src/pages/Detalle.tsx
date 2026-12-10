@@ -4,16 +4,13 @@ import Galeria from "../components/Galeria";
 import SimuladorFinanciacion from "../components/SimuladorFinanciacion";
 import { getVehiculoPorId } from "../services/vehiculosService";
 import type { Vehiculo } from "../types/vehiculo";
-import { EMAIL_CONTACTO, WHATSAPP_NUMERO } from "../config/contacto";
+import type { Mensaje } from "../utils/mensajes";
+import BarraContacto from "../components/BarraContacto";
+import BotonesContacto from "../components/BotonesContacto";
+import { hayCanalesDeContacto } from "../config/contacto";
 import { MARCA } from "../config/marca";
-import {
-  asuntoMail,
-  cuerpoMail,
-  linkMailto,
-  linkWhatsapp,
-  mensajeWhatsapp,
-  nombreCompleto,
-} from "../utils/contacto";
+import { linkPublicacion } from "../utils/contacto";
+import { mensajeConsultaVehiculo, mensajeUnidadVendida, nombreCompleto } from "../utils/mensajes";
 import { formatearKm, formatearNumero } from "../utils/formato";
 import "./Detalle.css";
 
@@ -90,7 +87,12 @@ function FichaVehiculo({ vehiculo, volver }: { vehiculo: Vehiculo; volver: strin
   const { marca, modelo, version, anio, km, provincia, tipo, precio, moneda, estado } = vehiculo;
   const vendido = estado === "vendido";
   const titulo = `${marca} ${modelo}`;
-  const urlPublicacion = `${window.location.origin}/vehiculo/${vehiculo.id}`;
+  const urlPublicacion = linkPublicacion(vehiculo.id);
+  const mensaje = vendido
+    ? mensajeUnidadVendida(vehiculo, urlPublicacion)
+    : mensajeConsultaVehiculo(vehiculo, urlPublicacion);
+  const nombre = nombreCompleto(vehiculo);
+  const contexto = `por el ${nombre}`;
 
   const datos = [
     { etiqueta: "Año", valor: String(anio) },
@@ -133,18 +135,13 @@ function FichaVehiculo({ vehiculo, volver }: { vehiculo: Vehiculo; volver: strin
             ))}
           </dl>
 
-          <Contacto vehiculo={vehiculo} urlPublicacion={urlPublicacion} />
+          <Contacto vendido={vendido} mensaje={mensaje} nombre={nombre} />
 
         </div>
 
         {!vendido && Number.isFinite(precio) && precio > 0 && (
           <div className="detalle__financiacion">
-            <SimuladorFinanciacion
-              precio={precio}
-              moneda={moneda}
-              nombreVehiculo={nombreCompleto(vehiculo)}
-              urlPublicacion={urlPublicacion}
-            />
+            <SimuladorFinanciacion vehiculo={vehiculo} urlPublicacion={urlPublicacion} />
           </div>
         )}
 
@@ -169,14 +166,21 @@ function FichaVehiculo({ vehiculo, volver }: { vehiculo: Vehiculo; volver: strin
           </div>
         )}
       </div>
+
+      <BarraContacto mensaje={mensaje} contexto={contexto} />
     </article>
   );
 }
 
-function Contacto({ vehiculo, urlPublicacion }: { vehiculo: Vehiculo; urlPublicacion: string }) {
-  const vendido = vehiculo.estado === "vendido";
+interface PropsContacto {
+  vendido: boolean;
+  mensaje: Mensaje;
+  /** "Mercedes-Benz Sprinter 416 CDI 2022", para los aria-label. */
+  nombre: string;
+}
 
-  if (!WHATSAPP_NUMERO && !EMAIL_CONTACTO) {
+function Contacto({ vendido, mensaje, nombre }: PropsContacto) {
+  if (!hayCanalesDeContacto()) {
     return (
       <div className="detalle__contacto">
         <p className="detalle__contacto-alternativo">
@@ -186,62 +190,26 @@ function Contacto({ vehiculo, urlPublicacion }: { vehiculo: Vehiculo; urlPublica
     );
   }
 
-  return (
-    <div className="detalle__contacto">
-      {vendido && (
-        <p className="detalle__vendido" role="status">
-          Unidad vendida
-        </p>
-      )}
-      <div className="detalle__botones">
-        {WHATSAPP_NUMERO && (
-          <BotonContacto
-            href={linkWhatsapp(WHATSAPP_NUMERO, mensajeWhatsapp(vehiculo, urlPublicacion))}
-            clase="detalle__boton--principal"
-            deshabilitado={vendido}
-            nuevaPestana
-          >
-            Consultar por WhatsApp
-          </BotonContacto>
-        )}
-        {EMAIL_CONTACTO && (
-          <BotonContacto
-            href={linkMailto(EMAIL_CONTACTO, asuntoMail(vehiculo), cuerpoMail(vehiculo, urlPublicacion))}
-            clase="detalle__boton--secundario"
-            deshabilitado={vendido}
-          >
-            Consultar por mail
-          </BotonContacto>
-        )}
-      </div>
-    </div>
-  );
-}
-
-interface PropsBotonContacto {
-  href: string;
-  clase: string;
-  deshabilitado: boolean;
-  nuevaPestana?: boolean;
-  children: string;
-}
-
-/** Un <a> no se puede deshabilitar: si la unidad está vendida se muestra un botón deshabilitado. */
-function BotonContacto({ href, clase, deshabilitado, nuevaPestana, children }: PropsBotonContacto) {
-  if (deshabilitado) {
+  if (vendido) {
     return (
-      <button type="button" className={`detalle__boton ${clase}`} disabled>
-        {children}
-      </button>
+      <div className="detalle__contacto">
+        <p className="detalle__vendido" role="status">
+          Esta unidad ya se vendió, pero podemos ayudarte a encontrar una parecida.
+        </p>
+        <BotonesContacto
+          mensaje={mensaje}
+          textoWhatsApp="Consultar por unidades similares"
+          textoMail="Consultar similares por mail"
+          contexto={`parecidas al ${nombre}`}
+          className="detalle__botones"
+        />
+      </div>
     );
   }
+
   return (
-    <a
-      href={href}
-      className={`detalle__boton ${clase}`}
-      {...(nuevaPestana ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
-      {children}
-    </a>
+    <div className="detalle__contacto">
+      <BotonesContacto mensaje={mensaje} contexto={`por el ${nombre}`} className="detalle__botones" />
+    </div>
   );
 }

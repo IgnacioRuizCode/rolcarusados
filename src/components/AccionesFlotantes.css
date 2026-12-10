@@ -1,0 +1,127 @@
+/*
+ * Botones flotantes abajo a la derecha: volver arriba apilado encima de WhatsApp.
+ * `--espacio-inferior` lo sube la barra de contacto del detalle (BarraContacto.css)
+ * para que nunca queden tapados.
+ */
+.acciones-flotantes {
+  position: fixed;
+  right: max(var(--margen-lateral), env(safe-area-inset-right));
+  bottom: calc(1rem + env(safe-area-inset-bottom) + var(--espacio-inferior, 0px));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: none;
+  transition: bottom var(--duracion) var(--ease-suave);
+}
+
+.acciones-flotantes__boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    opacity var(--duracion) ease,
+    transform var(--duracion) var(--ease-suave),
+    background-color var(--duracion) ease,
+    border-color var(--duracion) ease,
+    box-shadow var(--duracion) ease;
+}
+
+.acciones-flotantes__boton:hover,
+.acciones-flotantes__boton:focus {
+  text-decoration: none;
+}
+
+/* Anillo de foco que se ve tanto sobre fondo oscuro como sobre el verde. */
+.acciones-flotantes__boton:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+/* ---------- WhatsApp: verde de marca, solo el logo ---------- */
+.acciones-flotantes__whatsapp {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(37, 211, 102, 0.25);
+}
+
+.acciones-flotantes__whatsapp:hover {
+  background: #22c35e;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(37, 211, 102, 0.35);
+}
+
+/* Pulso muy sutil: un aro que se expande y se desvanece cada pocos segundos. */
+.acciones-flotantes__whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  pointer-events: none;
+  animation: whatsapp-pulso 3.2s ease-out infinite;
+}
+
+@keyframes whatsapp-pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+  }
+  45%,
+  100% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .acciones-flotantes__whatsapp:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acciones-flotantes__whatsapp::after {
+    animation: none;
+  }
+}
+
+/* ---------- Volver arriba ---------- */
+.acciones-flotantes__arriba {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-borde);
+  background: rgba(20, 20, 23, 0.88);
+  color: var(--color-plata-claro);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translateY(0.75rem);
+  pointer-events: none;
+}
+
+.acciones-flotantes__arriba:hover {
+  border-color: var(--color-plata-oscuro);
+}
+
+.acciones-flotantes__arriba.es-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+/* Sobre un control de contacto: se apartan hasta que deje de haber superposición. */
+.acciones-flotantes--apartadas .acciones-flotantes__boton,
+.acciones-flotantes--apartadas .acciones-flotantes__arriba.es-visible {
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.9);
+  pointer-events: none;
+}
