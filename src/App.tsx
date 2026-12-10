@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import AccionesFlotantes from "./components/AccionesFlotantes";
 import Loader from "./components/Loader";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -31,9 +32,11 @@ function Layout() {
       </a>
       <ControlScroll />
       <Navbar />
-      <main id="contenido">
+      {/* tabIndex -1: recibe el foco desde "Saltar al contenido" y "Volver arriba". */}
+      <main id="contenido" tabIndex={-1}>
         <Outlet />
       </main>
+      <AccionesFlotantes />
     </>
   );
 }
