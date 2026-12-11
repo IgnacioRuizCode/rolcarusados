@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tucuman",
+    "nombre": "Rolcar S.A. - Tucumán",
+    "localidad": "Las Talitas",
+    "provincia": "Tucumán",
+    "direccion": "Ruta 9 Km 1298, T4103 Las Talitas, Tucumán",
+    "telefono": "0381 410-6650",
+    "lat": -26.7895168,
+    "lng": -65.2060555,
+    "urlMapa": "https://www.google.com/maps/place/Rolcar+S.A/@-26.789512,-65.2086304,17z/data=!3m1!4b1!4m6!3m5!1s0x94225dcf719936c3:0x49b8ef96ec547b9!8m2!3d-26.7895168!4d-65.2060555!16s%2Fg%2F11bwq99fhm",
+    "horario": {
+      "lunes": { "abre": "08:30", "cierra": "17:30" },
+      "martes": { "abre": "08:30", "cierra": "17:30" },
+      "miercoles": { "abre": "08:30", "cierra": "17:30" },
+      "jueves": { "abre": "08:30", "cierra": "17:30" },
+      "viernes": { "abre": "08:30", "cierra": "17:30" },
+      "sabado": null,
+      "domingo": null
+    }
+  },
+  {
+    "id": "salta",
+    "nombre": "Rolcar S.A. - Salta",
+    "localidad": "Salta",
+    "provincia": "Salta",
+    "direccion": "RN9 Km 1592, A4400 Salta",
+    "telefono": "0387 428-0022",
+    "lat": -24.789836,
+    "lng": -65.3610497,
+    "urlMapa": "https://www.google.com/maps/place/Rolcar+S.A./@-24.7898311,-65.3636246,17z/data=!3m1!4b1!4m6!3m5!1s0x941bc31d00ea1bc9:0x593c5740555adb2a!8m2!3d-24.789836!4d-65.3610497!16s%2Fg%2F11b7tfc1n4",
+    "horario": {
+      "lunes": { "abre": "08:30", "cierra": "17:30" },
+      "martes": { "abre": "08:30", "cierra": "17:30" },
+      "miercoles": { "abre": "08:30", "cierra": "17:30" },
+      "jueves": { "abre": "08:30", "cierra": "17:30" },
+      "viernes": { "abre": "08:30", "cierra": "17:30" },
+      "sabado": null,
+      "domingo": null
+    }
+  },
+  {
+    "id": "santiago",
+    "nombre": "Rolcar S.A. - Santiago del Estero",
+    "localidad": "El Puestito de San Antonio",
+    "provincia": "Santiago del Estero",
+    "direccion": "Ruta Nro. 9 Km 1129, El Puestito de San Antonio, Santiago del Estero",
+    "telefono": "0385 518-9510",
+    "lat": -27.8441953,
+    "lng": -64.2433442,
+    "urlMapa": "https://www.google.com/maps/place/Rolcar+S.A./@-27.8443153,-64.245775,16.75z/data=!4m6!3m5!1s0x943b527347e58367:0x77c20d9e05ddac4b!8m2!3d-27.8441953!4d-64.2433442!16s%2Fg%2F11h40zpj2v",
+    "horario": {
+      "lunes": { "abre": "08:30", "cierra": "17:30" },
+      "martes": { "abre": "08:30", "cierra": "17:30" },
+      "miercoles": { "abre": "08:30", "cierra": "17:30" },
+      "jueves": { "abre": "08:30", "cierra": "17:30" },
+      "viernes": { "abre": "08:30", "cierra": "17:30" },
+      "sabado": null,
+      "domingo": null
+    }
+  },
+  {
+    "id": "jujuy",
+    "nombre": "Rolcar S.A. - Jujuy",
+    "localidad": "San Salvador de Jujuy",
+    "provincia": "Jujuy",
+    "direccion": "Ruta 9 Km 1688, Colectora Sur 4600, San Salvador de Jujuy, Jujuy",
+    "telefono": "0388 428-0777",
+    "lat": -24.2202063,
+    "lng": -65.2749457,
+    "urlMapa": "https://www.google.com/maps/place/Rolcar+S.A./@-24.2202014,-65.2775206,17z/data=!4m7!3m6!1s0x941b072d7ff98b7f:0xca4a4ca1392c2f4!8m2!3d-24.2202063!4d-65.2749457!10e2!16s%2Fg%2F11h71hx1vr",
+    "horario": {
+      "lunes": { "abre": "08:30", "cierra": "17:30" },
+      "martes": { "abre": "08:30", "cierra": "17:30" },
+      "miercoles": { "abre": "08:30", "cierra": "17:30" },
+      "jueves": { "abre": "08:30", "cierra": "17:30" },
+      "viernes": { "abre": "08:30", "cierra": "17:30" },
+      "sabado": null,
+      "domingo": null
+    }
+  }
+]

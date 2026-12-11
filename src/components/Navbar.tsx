@@ -15,6 +15,7 @@ const ENLACES: EnlaceNav[] = [
   { etiqueta: "Inicio", destino: "/", activo: (r, h) => r === "/" && h !== "#usados" },
   { etiqueta: "Usados", destino: "/#usados", activo: (r, h) => r === "/" && h === "#usados" },
   { etiqueta: "Nosotros", destino: "/nosotros", activo: (r) => r === "/nosotros" },
+  { etiqueta: "Sucursales", destino: "/sucursales", activo: (r) => r === "/sucursales" },
   { etiqueta: "Contacto", destino: "/contacto", activo: (r) => r === "/contacto" },
 ];
 

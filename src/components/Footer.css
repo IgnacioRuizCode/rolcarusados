@@ -1,0 +1,56 @@
+.pie {
+  border-top: 1px solid var(--color-borde-suave);
+  background: var(--color-fondo);
+}
+
+.pie__contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  /* Lugar a la derecha para que los botones flotantes no tapen el texto. */
+  padding-block: 1.75rem;
+  padding-right: calc(var(--margen-lateral) + 4.5rem);
+}
+
+.pie__marca {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.pie__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.pie__nav a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--color-texto-suave);
+  text-decoration: none;
+  transition: color var(--duracion) ease;
+}
+
+.pie__nav a:hover {
+  color: var(--color-plata-claro);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.pie__copy {
+  font-size: 0.8rem;
+  color: var(--color-texto-tenue);
+}
+
+/* Detalle en celular: la barra fija de contacto no tiene que tapar el pie. */
+@media (max-width: 767px) {
+  :root:has(.barra-contacto) .pie {
+    padding-bottom: calc(var(--alto-barra-contacto) + env(safe-area-inset-bottom));
+  }
+}

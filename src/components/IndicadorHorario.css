@@ -1,0 +1,28 @@
+.indicador-horario {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-texto-suave);
+}
+
+.indicador-horario__punto {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-texto-tenue);
+}
+
+.indicador-horario--abierto {
+  border-color: rgba(74, 222, 128, 0.35);
+  color: #bdf5d0;
+}
+
+.indicador-horario--abierto .indicador-horario__punto {
+  background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.18);
+}

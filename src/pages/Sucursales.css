@@ -1,0 +1,80 @@
+.sucursales {
+  display: grid;
+  gap: clamp(2rem, 6vw, 3rem);
+  padding-block: calc(var(--alto-navbar) + 3.5rem) 6rem;
+}
+
+.sucursales__cabecera {
+  display: grid;
+  gap: 1rem;
+}
+
+.sucursales__cabecera h1 {
+  font-size: clamp(2.6rem, 10vw, 5rem);
+}
+
+.sucursales__bajada {
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-texto-suave);
+}
+
+.sucursales__mensaje {
+  padding: 3rem 0;
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+/* Celular: mapa arriba y lista abajo. Escritorio: mapa fijo a la izquierda y lista a la derecha. */
+.sucursales__layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.sucursales__mapa {
+  position: relative;
+  height: clamp(280px, 50svh, 440px);
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-fondo-elevado);
+  /* Al bajar hasta el mapa desde una card, que no quede debajo de la navbar. */
+  scroll-margin-top: calc(var(--alto-navbar) + 1rem);
+  /* Que el mapa (y sus capas, con z-index propios) no tape la navbar ni el menú. */
+  isolation: isolate;
+}
+
+.sucursales__mapa-aviso {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--color-texto-suave);
+}
+
+.sucursales__lista {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .sucursales__layout {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .sucursales__mapa {
+    position: sticky;
+    top: calc(var(--alto-navbar) + 1.5rem);
+    height: calc(100svh - var(--alto-navbar) - 3rem);
+    min-height: 460px;
+    max-height: 760px;
+  }
+}

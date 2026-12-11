@@ -161,6 +161,30 @@ export function linkOutlook(asunto: string, cuerpo: string): string | undefined 
   return armarLinkMail(base, "subject", "body", asunto, cuerpo, encodeURIComponent);
 }
 
+/** Un número nacional argentino tiene 10 dígitos: código de área sin el 0 + número. */
+const DIGITOS_NACIONAL = 10;
+
+/**
+ * Link para llamar desde el celular, en formato internacional:
+ * "0381 410-6650" → "tel:+543814106650" (sin el 0 del código de área).
+ * También acepta números que ya vienen con +54. Si no es válido, `undefined`.
+ */
+export function linkTelefono(telefono: string): string | undefined {
+  let digitos = telefono.replace(/\D/g, "");
+  if (telefono.trim().startsWith("+")) {
+    if (!digitos.startsWith("54")) return undefined;
+    digitos = digitos.slice(2);
+  } else if (digitos.startsWith("0")) {
+    digitos = digitos.slice(1);
+  }
+  return digitos.length === DIGITOS_NACIONAL ? `tel:+54${digitos}` : undefined;
+}
+
+/** Indicaciones para llegar en Google Maps, desde donde esté la persona. */
+export function linkComoLlegar(lat: number, lng: number): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
+}
+
 /** Link absoluto a la ficha de un vehículo, para incluir en los mensajes. */
 export function linkPublicacion(id: number): string {
   return `${urlSitio()}/vehiculo/${id}`;

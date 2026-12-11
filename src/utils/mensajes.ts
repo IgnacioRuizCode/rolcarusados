@@ -5,6 +5,7 @@
  * Cada plantilla devuelve el texto de WhatsApp y el asunto y cuerpo del mail.
  * El cuerpo del mail termina con los datos de contacto para que la persona los complete.
  */
+import type { Sucursal } from "../types/sucursal";
 import type { Vehiculo } from "../types/vehiculo";
 import { formatearKm, formatearPrecio } from "./formato";
 
@@ -123,6 +124,19 @@ export function mensajeConsultaGeneral(ahora?: Date): Mensaje {
   };
 }
 
+/** Consulta dirigida a una sucursal (página Sucursales). */
+export function mensajeConsultaSucursal(
+  sucursal: Pick<Sucursal, "nombre" | "localidad">,
+  ahora?: Date,
+): Mensaje {
+  const texto = `${saludo(ahora)}. Escribo desde la web de Rolcar Usados. Quisiera hacer una consulta en la sucursal ${sucursal.nombre} (${sucursal.localidad}).`;
+  return {
+    texto,
+    asunto: `Consulta para ${sucursal.nombre} (${sucursal.localidad})`,
+    cuerpoMail: conDatosDeContacto(texto),
+  };
+}
+
 /** d. La unidad ya se vendió: pregunta por otras parecidas. */
 export function mensajeUnidadVendida(v: Vehiculo, urlPublicacion: string, ahora?: Date): Mensaje {
   const texto = lineas(
@@ -136,28 +150,37 @@ export function mensajeUnidadVendida(v: Vehiculo, urlPublicacion: string, ahora?
   };
 }
 
+export const MOTIVOS_CONSULTA = ["Consulta por un vehículo", "Financiación", "Otra consulta"] as const;
+export type MotivoConsulta = (typeof MOTIVOS_CONSULTA)[number];
+
 export interface DatosFormulario {
   nombre: string;
+  apellido: string;
+  email: string;
+  /** Opcional. */
   telefono: string;
+  motivo: MotivoConsulta;
   mensaje: string;
 }
 
 /** e. Formulario de Contacto: la persona ya escribió sus datos. */
 export function mensajeFormulario(datos: DatosFormulario, ahora?: Date): Mensaje {
-  const nombre = datos.nombre.trim();
+  const nombreCompletoPersona = `${datos.nombre.trim()} ${datos.apellido.trim()}`.trim();
   const telefono = datos.telefono.trim();
   const texto = lineas(
     `${saludo(ahora)}. Escribo desde el formulario de contacto de la web de Rolcar Usados.`,
     "",
     // Los datos van antes del mensaje: si el mail es muy largo se recorta el final.
-    `Nombre: ${nombre}`,
-    `Teléfono: ${telefono}`,
+    `Motivo: ${datos.motivo}`,
+    `Nombre: ${nombreCompletoPersona}`,
+    `Email: ${datos.email.trim()}`,
+    ...(telefono ? [`Teléfono: ${telefono}`] : []),
     "",
     datos.mensaje.trim(),
   );
   return {
     texto,
-    asunto: `Consulta de ${nombre} desde la web de Rolcar Usados`,
+    asunto: `${datos.motivo} - ${nombreCompletoPersona} (web Rolcar Usados)`,
     cuerpoMail: texto,
   };
 }

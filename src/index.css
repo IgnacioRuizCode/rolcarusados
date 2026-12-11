@@ -192,12 +192,6 @@ main:focus {
   color: var(--color-plata-oscuro);
 }
 
-.pagina-simple__contacto {
-  width: 100%;
-  max-width: 34rem;
-  margin-top: 0.5rem;
-}
-
 .pagina-simple__volver {
   margin-top: 1rem;
   padding: 0.75rem 1.4rem;
@@ -215,4 +209,92 @@ main:focus {
 .pagina-simple__volver:hover {
   border-color: var(--color-plata-oscuro);
   background: rgba(255, 255, 255, 0.04);
+}
+
+/* ---------- Título con parte resaltada (mismo recurso que la portada) ---------- */
+.titulo-resaltado em {
+  font-style: italic;
+  /* Base sólida y clara: se ve aunque el navegador no soporte el degradé. */
+  color: var(--color-plata-claro);
+}
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .titulo-resaltado em {
+    background: var(--degrade-plata);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.sobretitulo {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-plata-oscuro);
+}
+
+/* ---------- Links con aspecto de botón (Nosotros, Contacto) ---------- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duracion) ease,
+    border-color var(--duracion) ease,
+    transform var(--duracion) var(--ease-suave);
+}
+
+.boton:hover,
+.boton:focus,
+.boton:focus-visible {
+  text-decoration: none;
+}
+
+.boton--principal {
+  background: var(--color-plata-claro);
+  color: var(--color-fondo);
+}
+
+.boton--principal:hover {
+  background: #fff;
+}
+
+.boton--secundario {
+  border-color: var(--color-borde);
+  color: var(--color-plata-claro);
+}
+
+.boton--secundario:hover {
+  border-color: var(--color-plata-oscuro);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .boton:hover {
+    transform: translateY(-1px);
+  }
+}
+
+.boton--chico {
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  font-size: 0.82rem;
+}
+
+.boton svg {
+  flex-shrink: 0;
 }

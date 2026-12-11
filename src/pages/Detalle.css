@@ -295,3 +295,15 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Sucursal de la provincia ---------- */
+.detalle__sucursal {
+  font-size: 0.9rem;
+  color: var(--color-texto-suave);
+}
+
+.detalle__sucursal a {
+  font-weight: 600;
+  color: var(--color-plata-claro);
+  text-underline-offset: 3px;
+}

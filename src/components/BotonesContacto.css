@@ -203,7 +203,7 @@
   white-space: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
-  font-size: clamp(0.75rem, 5.2cqi, 0.92rem);
+  font-size: clamp(0.75rem, 4.4cqi, 0.92rem);
   color: var(--color-texto-suave);
   user-select: all;
 }
@@ -246,6 +246,16 @@
 
   .copiar-email__icono {
     display: none;
+  }
+}
+
+/* Celulares muy angostos: un poco menos de aire para que el texto entre en una línea. */
+@media (max-width: 359px) {
+  .boton-contacto {
+    gap: 0.5rem;
+    padding-inline: 0.9rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
   }
 }
 
