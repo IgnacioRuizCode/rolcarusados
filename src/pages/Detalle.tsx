@@ -7,6 +7,7 @@ import type { Vehiculo } from "../types/vehiculo";
 import type { Mensaje } from "../utils/mensajes";
 import BarraContacto from "../components/BarraContacto";
 import BotonesContacto from "../components/BotonesContacto";
+import SucursalDeProvincia from "../components/SucursalDeProvincia";
 import { hayCanalesDeContacto } from "../config/contacto";
 import { MARCA } from "../config/marca";
 import { linkPublicacion } from "../utils/contacto";
@@ -134,6 +135,8 @@ function FichaVehiculo({ vehiculo, volver }: { vehiculo: Vehiculo; volver: strin
               </div>
             ))}
           </dl>
+
+          <SucursalDeProvincia provincia={provincia} />
 
           <Contacto vendido={vendido} mensaje={mensaje} nombre={nombre} />
 

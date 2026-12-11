@@ -1,45 +1,61 @@
 .contacto {
   display: grid;
-  gap: 2.5rem;
-  max-width: 44rem;
-  padding-block: calc(var(--alto-navbar) + 3rem) 7rem;
+  gap: clamp(2rem, 6vw, 3rem);
+  padding-block: calc(var(--alto-navbar) + 3.5rem) 6rem;
 }
 
+/* ---------- Encabezado ---------- */
 .contacto__cabecera {
   display: grid;
   gap: 1rem;
 }
 
 .contacto__cabecera h1 {
-  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  font-size: clamp(2.6rem, 10vw, 5rem);
 }
 
-.contacto__cabecera p:last-child {
+.contacto__bajada {
   max-width: 36rem;
-  color: var(--color-texto-suave);
+  font-size: 1.05rem;
   line-height: 1.6;
+  color: var(--color-texto-suave);
 }
 
-.contacto__sobretitulo {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--color-plata-oscuro);
-}
-
-.contacto__form {
+/* ---------- Layout: formulario + tarjeta ---------- */
+.contacto__layout {
   display: grid;
-  gap: 1.4rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* ---------- Formulario ---------- */
+.contacto__form {
+  /* Por encima de la tarjeta: el menú de mail se despliega sobre ella en celular. */
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.35rem;
+  min-width: 0;
   padding: clamp(1.25rem, 4vw, 2rem);
   border: 1px solid var(--color-borde);
   border-radius: var(--radio);
   background: var(--color-fondo-elevado);
 }
 
+.contacto__nota-obligatorios {
+  font-size: 0.8rem;
+  color: var(--color-texto-tenue);
+}
+
+.contacto__fila {
+  display: grid;
+  gap: 1.35rem;
+}
+
 .contacto__campo {
   display: grid;
   gap: 0.45rem;
+  min-width: 0;
 }
 
 .contacto__campo label {
@@ -50,9 +66,22 @@
   color: var(--color-texto-suave);
 }
 
+.contacto__obligatorio {
+  color: var(--color-plata-claro);
+}
+
+.contacto__opcional {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--color-texto-tenue);
+}
+
 .contacto__campo input,
-.contacto__campo textarea {
+.contacto__campo textarea,
+.contacto__campo select {
   width: 100%;
+  min-width: 0;
   padding: 0.85rem 1rem;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-chico);
@@ -69,17 +98,49 @@
 }
 
 .contacto__campo input:hover,
-.contacto__campo textarea:hover {
+.contacto__campo textarea:hover,
+.contacto__campo select:hover {
   border-color: var(--color-plata-oscuro);
 }
 
 .contacto__campo [aria-invalid="true"] {
-  border-color: var(--color-vendido);
+  border-color: #d45c5c;
+}
+
+.contacto__select {
+  position: relative;
+}
+
+.contacto__select select {
+  padding-right: 2.75rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Flecha propia del select (la nativa no respeta el tema oscuro en todos los navegadores). */
+.contacto__select::after {
+  content: "";
+  position: absolute;
+  right: 1.1rem;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 1.5px solid var(--color-plata);
+  border-bottom: 1.5px solid var(--color-plata);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
 }
 
 .contacto__error {
   font-size: 0.85rem;
+  line-height: 1.45;
   color: #f0b4b4;
+}
+
+.contacto__privacidad {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-texto-tenue);
 }
 
 .contacto__sin-canales {
@@ -88,4 +149,77 @@
 
 .contacto__sin-canales a {
   color: var(--color-plata-claro);
+}
+
+/* ---------- Tarjeta "Comunicate" ---------- */
+.contacto__tarjeta {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(201, 204, 211, 0.07), transparent 60%),
+    var(--color-fondo-elevado);
+}
+
+.contacto__tarjeta h2 {
+  font-size: 2rem;
+}
+
+.contacto__bloque {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.contacto__bloque > * {
+  max-width: 100%;
+}
+
+.contacto__bloque .copiar-email-contenedor {
+  width: 100%;
+}
+
+.contacto__bloque h3 {
+  font-family: var(--fuente-texto);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-texto-tenue);
+}
+
+.contacto__bloque p {
+  color: var(--color-texto);
+}
+
+.contacto__sucursales {
+  justify-self: start;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-plata-claro);
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 560px) {
+  .contacto__fila {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contacto__layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .contacto__tarjeta {
+    position: sticky;
+    top: calc(var(--alto-navbar) + 1.5rem);
+  }
 }
