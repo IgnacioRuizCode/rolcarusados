@@ -6,6 +6,7 @@ import {
   linkMail,
   linkOutlook,
   linkPublicacion,
+  linkTelefono,
   linkWhatsApp,
 } from "./contacto";
 import { mensajeConsultaFinanciacion, mensajeFormulario } from "./mensajes";
@@ -183,11 +184,19 @@ describe("largo máximo de los links de mail", () => {
   });
 
   it("en el formulario recorta el mensaje libre, no el nombre ni el teléfono", () => {
-    const m = mensajeFormulario({ nombre: "Ana", telefono: "381 555 1234", mensaje: "Hola ñandú. ".repeat(300) });
+    const m = mensajeFormulario({
+      nombre: "Ana",
+      apellido: "Gómez",
+      email: "ana@correo.com",
+      telefono: "381 555 1234",
+      motivo: "Otra consulta",
+      mensaje: "Hola ñandú. ".repeat(300),
+    });
     const url = linkMail(m.asunto, m.cuerpoMail)!;
     const texto = decodeURIComponent(parametroCrudo(url, "body"));
     expect(url.length).toBeLessThanOrEqual(LARGO_MAXIMO_LINK_MAIL);
-    expect(texto).toContain("Nombre: Ana");
+    expect(texto).toContain("Nombre: Ana Gómez");
+    expect(texto).toContain("Email: ana@correo.com");
     expect(texto).toContain("Teléfono: 381 555 1234");
     expect(texto.endsWith("[…]")).toBe(true);
   });
@@ -216,5 +225,24 @@ describe("aviso en desarrollo", () => {
 
     const avisos = vi.mocked(console.warn).mock.calls.filter(([m]) => String(m).includes("VITE_CONTACT_EMAIL"));
     expect(avisos).toHaveLength(1);
+  });
+});
+
+describe("linkTelefono", () => {
+  it.each([
+    ["0381 410-6650", "tel:+543814106650"],
+    ["0387 428-0022", "tel:+543874280022"],
+    ["0385 518-9510", "tel:+543855189510"],
+    ["0388 428-0777", "tel:+543884280777"],
+    ["(0381) 4106650", "tel:+543814106650"],
+    ["+54 381 410-6650", "tel:+543814106650"],
+  ])("%s → %s", (telefono, esperado) => {
+    expect(linkTelefono(telefono)).toBe(esperado);
+  });
+
+  it("no arma links con números incompletos o de otro país", () => {
+    expect(linkTelefono("410-6650")).toBeUndefined();
+    expect(linkTelefono("+1 212 555 0100")).toBeUndefined();
+    expect(linkTelefono("")).toBeUndefined();
   });
 });

@@ -3,6 +3,7 @@ import type { Vehiculo } from "../types/vehiculo";
 import {
   mensajeConsultaFinanciacion,
   mensajeConsultaGeneral,
+  mensajeConsultaSucursal,
   mensajeConsultaVehiculo,
   mensajeFormulario,
   mensajeUnidadVendida,
@@ -110,16 +111,40 @@ describe("mensajeUnidadVendida", () => {
 });
 
 describe("mensajeFormulario", () => {
-  it("incluye lo que escribió la persona, sin espacios de más", () => {
-    const m = mensajeFormulario(
-      { nombre: "  Ñato Pérez ", telefono: " 381 555-1234 ", mensaje: "¿Toman usados en parte de pago?\n¡Gracias!  " },
-      a(10),
-    );
-    expect(m.texto).toContain("¿Toman usados en parte de pago?\n¡Gracias!");
+  const base = {
+    nombre: "  Ñato ",
+    apellido: " Pérez ",
+    email: " nato@correo.com ",
+    telefono: " 381 555-1234 ",
+    motivo: "Financiación" as const,
+    mensaje: "¿Toman usados en parte de pago?\n¡Gracias!  ",
+  };
+
+  it("incluye motivo, nombre y apellido, email, teléfono y el mensaje, sin espacios de más", () => {
+    const m = mensajeFormulario(base, a(10));
+    expect(m.texto).toContain("Motivo: Financiación");
     expect(m.texto).toContain("Nombre: Ñato Pérez");
+    expect(m.texto).toContain("Email: nato@correo.com");
     expect(m.texto).toContain("Teléfono: 381 555-1234");
-    expect(m.asunto).toBe("Consulta de Ñato Pérez desde la web de Rolcar Usados");
+    expect(m.texto.endsWith("¿Toman usados en parte de pago?\n¡Gracias!")).toBe(true);
+    expect(m.asunto).toBe("Financiación - Ñato Pérez (web Rolcar Usados)");
     // Los datos ya están completos: no se vuelven a pedir.
     expect(m.cuerpoMail).not.toContain("Mis datos de contacto:");
+  });
+
+  it("sin teléfono no deja la línea vacía", () => {
+    const m = mensajeFormulario({ ...base, telefono: "  " }, a(10));
+    expect(m.texto).not.toContain("Teléfono");
+  });
+});
+
+describe("mensajeConsultaSucursal", () => {
+  it("nombra la sucursal y su localidad", () => {
+    const m = mensajeConsultaSucursal({ nombre: "Rolcar Salta", localidad: "Salta" }, a(10));
+    expect(m.texto).toBe(
+      "Buen día. Escribo desde la web de Rolcar Usados. Quisiera hacer una consulta en la sucursal Rolcar Salta (Salta).",
+    );
+    expect(m.asunto).toBe("Consulta para Rolcar Salta (Salta)");
+    expect(m.cuerpoMail).toContain("Mis datos de contacto:");
   });
 });
