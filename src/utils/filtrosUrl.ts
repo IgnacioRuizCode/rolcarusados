@@ -46,6 +46,7 @@ export interface ValoresFiltros {
   desde?: number;
   hasta?: number;
   km: string;
+  /** Moneda del filtro de precio. "" = la moneda inicial de los datos (se resuelve en `ajustarAOpciones`). */
   moneda: Moneda | "";
   precioMin?: number;
   precioMax?: number;
@@ -109,8 +110,16 @@ export function leerValores(params: URLSearchParams): ValoresFiltros {
   };
 }
 
-/** Arma los parámetros de la URL; omite todo lo vacío o por defecto. */
-export function escribirValores(v: ValoresFiltros): URLSearchParams {
+/** Hay un mínimo o un máximo escrito: solo entonces se filtra por precio. */
+export function hayPrecio(v: ValoresFiltros): boolean {
+  return v.precioMin !== undefined || v.precioMax !== undefined;
+}
+
+/**
+ * Arma los parámetros de la URL; omite todo lo vacío o por defecto.
+ * La moneda se omite si es la inicial y no hay montos escritos.
+ */
+export function escribirValores(v: ValoresFiltros, monedaInicial?: Moneda): URLSearchParams {
   const params = new URLSearchParams();
   const poner = (nombre: string, valor: string | number | undefined) => {
     if (valor !== undefined && valor !== "") params.set(nombre, String(valor));
@@ -122,12 +131,9 @@ export function escribirValores(v: ValoresFiltros): URLSearchParams {
   poner(P.desde, v.desde);
   poner(P.hasta, v.hasta);
   poner(P.km, v.km);
-  poner(P.moneda, v.moneda);
-  // Sin moneda elegida el precio no se puede comparar: no se guarda.
-  if (v.moneda) {
-    poner(P.precioMin, v.precioMin);
-    poner(P.precioMax, v.precioMax);
-  }
+  if (v.moneda !== monedaInicial || hayPrecio(v)) poner(P.moneda, v.moneda);
+  poner(P.precioMin, v.precioMin);
+  poner(P.precioMax, v.precioMax);
   if (v.ocultarVendidos) params.set(P.vendidos, "ocultar");
   if (v.orden !== ORDEN_POR_DEFECTO) params.set(P.orden, v.orden);
   return params;
@@ -142,7 +148,8 @@ export function aFiltros(v: ValoresFiltros): FiltrosVehiculos {
   if (v.desde !== undefined || v.hasta !== undefined) filtros.anio = { min: v.desde, max: v.hasta };
   const km = RANGOS_KM.find((r) => r.id === v.km);
   if (km) filtros.km = km.rango;
-  if (v.moneda) {
+  // La moneda sola no filtra: el precio se aplica solo con un mínimo o un máximo escrito.
+  if (v.moneda && hayPrecio(v)) {
     // Si el mínimo quedó mayor que el máximo, se interpretan al revés.
     const [min, max] =
       v.precioMin !== undefined && v.precioMax !== undefined && v.precioMin > v.precioMax
@@ -161,14 +168,15 @@ export function contarFiltrosActivos(v: ValoresFiltros): number {
     v.provincia,
     v.desde !== undefined || v.hasta !== undefined,
     v.km,
-    v.moneda,
+    hayPrecio(v),
     v.ocultarVendidos,
   ].filter(Boolean).length;
 }
 
 /**
  * Ajusta los valores leídos de la URL a las opciones reales:
- * "mercedes benz" → "Mercedes-Benz", y descarta lo que no existe en los datos.
+ * "mercedes benz" → "Mercedes-Benz", descarta lo que no existe en los datos
+ * y, si no hay moneda (o no existe), usa la moneda inicial.
  */
 export function ajustarAOpciones(v: ValoresFiltros, opciones: OpcionesFiltros): ValoresFiltros {
   const buscar = (valor: string, lista: string[]) =>
@@ -179,5 +187,6 @@ export function ajustarAOpciones(v: ValoresFiltros, opciones: OpcionesFiltros): 
     marca: buscar(v.marca, opciones.marcas),
     provincia: buscar(v.provincia, opciones.provincias),
     tipo: v.tipo && opciones.tipos.includes(v.tipo) ? v.tipo : "",
+    moneda: v.moneda && opciones.monedas.includes(v.moneda) ? v.moneda : opciones.monedaInicial,
   };
 }

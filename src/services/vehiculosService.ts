@@ -16,6 +16,7 @@ import {
 } from "../types/vehiculo";
 
 const MARCA_PRINCIPAL = "Mercedes-Benz";
+const MONEDAS: readonly Moneda[] = ["ARS", "USD"];
 
 /** Clave de comparación: sin tildes, sin mayúsculas y sin guiones/espacios extra. */
 export function clave(valor: string): string {
@@ -114,13 +115,29 @@ export function armarOpcionesFiltros(lista: readonly Vehiculo[]): OpcionesFiltro
   );
 
   const tiposPresentes = new Set(lista.map((v) => v.tipo));
-  const monedasPresentes = new Set<Moneda>(lista.map((v) => v.moneda));
+  const monedas = MONEDAS.filter((m) => lista.some((v) => v.moneda === m));
+
+  const preciosPorMoneda: OpcionesFiltros["preciosPorMoneda"] = {};
+  for (const moneda of monedas) {
+    const precios = lista.filter((v) => v.moneda === moneda).map((v) => v.precio);
+    preciosPorMoneda[moneda] = { min: Math.min(...precios), max: Math.max(...precios) };
+  }
+
+  const disponiblesEn = (m: Moneda) =>
+    lista.filter((v) => v.moneda === m && v.estado === "disponible").length;
+  // reduce conserva la primera ante un empate: ARS antes que USD.
+  const monedaInicial = monedas.reduce<Moneda | undefined>(
+    (mejor, m) => (mejor === undefined || disponiblesEn(m) > disponiblesEn(mejor) ? m : mejor),
+    undefined,
+  );
 
   return {
     marcas,
     tipos: TIPOS_VEHICULO.filter((t) => tiposPresentes.has(t)),
     provincias: unicosPorClave(lista.map((v) => v.provincia)).sort(alfabetico),
-    monedas: (["ARS", "USD"] as const).filter((m) => monedasPresentes.has(m)),
+    monedas,
+    monedaInicial: monedaInicial ?? MONEDAS[0],
+    preciosPorMoneda,
     anios: [...new Set(lista.map((v) => v.anio))].sort((a, b) => b - a),
   };
 }
