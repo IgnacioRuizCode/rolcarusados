@@ -19,6 +19,7 @@ import {
   ajustarAOpciones,
   contarFiltrosActivos,
   escribirValores,
+  hayPrecio,
   leerValores,
   type ValoresFiltros,
 } from "../utils/filtrosUrl";
@@ -75,10 +76,10 @@ export default function Home() {
   // para que la página no salte arriba.
   const aplicar = useCallback(
     (nuevos: ValoresFiltros) => {
-      const busqueda = escribirValores(nuevos).toString();
+      const busqueda = escribirValores(nuevos, opciones.monedaInicial).toString();
       navigate({ search: busqueda ? `?${busqueda}` : "", hash }, { preventScrollReset: true });
     },
-    [navigate, hash],
+    [navigate, hash, opciones.monedaInicial],
   );
 
   const cambiar = useCallback(
@@ -86,7 +87,7 @@ export default function Home() {
     [aplicar, valores],
   );
 
-  // Limpiar conserva el orden elegido: no es un filtro.
+  // Limpiar conserva el orden elegido (no es un filtro) y vuelve a la moneda inicial.
   const limpiar = useCallback(
     () => aplicar({ ...VALORES_VACIOS, orden: valores.orden }),
     [aplicar, valores.orden],
@@ -233,7 +234,7 @@ export default function Home() {
                 )}
               </div>
 
-              {ordenPorPrecio && !valores.moneda && (
+              {ordenPorPrecio && !hayPrecio(valores) && opciones.monedas.length > 1 && (
                 <p className="home__nota">
                   Los precios se ordenan dentro de cada moneda: primero ARS y después USD.
                 </p>

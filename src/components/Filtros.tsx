@@ -33,6 +33,10 @@ export default function Filtros({
   const panelRef = useRef<HTMLElement>(null);
   const esModal = abierto && !esEscritorio;
   const activos = contarFiltrosActivos(valores);
+  // Cambiar solo la moneda no filtra, pero "Limpiar" igual la devuelve a la inicial.
+  const hayCambios = activos > 0 || valores.moneda !== opciones.monedaInicial;
+  const monedaPrecio = valores.moneda || opciones.monedaInicial;
+  const preciosMoneda = opciones.preciosPorMoneda[monedaPrecio];
 
   // Diálogo en celular: bloquear el scroll de fondo, enfocar el panel y cerrar con Escape.
   useEffect(() => {
@@ -96,7 +100,7 @@ export default function Filtros({
           <h2 id={`${id}-titulo`} className="filtros__titulo">
             Filtros
           </h2>
-          {activos > 0 && (
+          {hayCambios && (
             <button type="button" className="filtros__limpiar-texto" onClick={onLimpiar}>
               Limpiar
             </button>
@@ -115,7 +119,7 @@ export default function Filtros({
               value={valores.marca}
               onChange={(e) => onCambiar({ marca: e.target.value })}
             >
-              <option value="">Todas las marcas</option>
+              <option value="">Todas</option>
               {opciones.marcas.map((marca) => (
                 <option key={marca} value={marca}>
                   {marca}
@@ -131,7 +135,7 @@ export default function Filtros({
               value={valores.tipo}
               onChange={(e) => onCambiar({ tipo: e.target.value as TipoVehiculo | "" })}
             >
-              <option value="">Todos los tipos</option>
+              <option value="">Todos</option>
               {opciones.tipos.map((tipo) => (
                 <option key={tipo} value={tipo}>
                   {tipo}
@@ -147,7 +151,7 @@ export default function Filtros({
               value={valores.provincia}
               onChange={(e) => onCambiar({ provincia: e.target.value })}
             >
-              <option value="">Todas las provincias</option>
+              <option value="">Todas</option>
               {opciones.provincias.map((provincia) => (
                 <option key={provincia} value={provincia}>
                   {provincia}
@@ -166,7 +170,7 @@ export default function Filtros({
                   value={valores.desde ?? ""}
                   onChange={(e) => onCambiar({ desde: leerAnio(e.target.value) })}
                 >
-                  <option value="">Cualquiera</option>
+                  <option value="">Sin mínimo</option>
                   {aniosDesde.map((anio) => (
                     <option key={anio} value={anio}>
                       {anio}
@@ -181,7 +185,7 @@ export default function Filtros({
                   value={valores.hasta ?? ""}
                   onChange={(e) => onCambiar({ hasta: leerAnio(e.target.value) })}
                 >
-                  <option value="">Cualquiera</option>
+                  <option value="">Sin máximo</option>
                   {aniosHasta.map((anio) => (
                     <option key={anio} value={anio}>
                       {anio}
@@ -199,7 +203,7 @@ export default function Filtros({
               value={valores.km}
               onChange={(e) => onCambiar({ km: e.target.value })}
             >
-              <option value="">Cualquier kilometraje</option>
+              <option value="">Todos</option>
               {RANGOS_KM.map((rango) => (
                 <option key={rango.id} value={rango.id}>
                   {rango.etiqueta}
@@ -211,19 +215,19 @@ export default function Filtros({
           <fieldset className="filtros__grupo">
             <legend>Precio</legend>
             <div className="filtros__monedas" role="radiogroup" aria-label="Moneda">
-              {(["", ...opciones.monedas] as const).map((moneda) => (
-                <label key={moneda || "todas"} className="filtros__moneda">
+              {opciones.monedas.map((moneda) => (
+                <label key={moneda} className="filtros__moneda">
                   <input
                     type="radio"
                     name={`${id}-moneda`}
                     value={moneda}
-                    checked={valores.moneda === moneda}
+                    checked={monedaPrecio === moneda}
                     onChange={() =>
                       // Al cambiar de moneda los montos dejan de tener sentido: se borran.
-                      onCambiar({ moneda: moneda as Moneda | "", precioMin: undefined, precioMax: undefined })
+                      onCambiar({ moneda, precioMin: undefined, precioMax: undefined })
                     }
                   />
-                  <span>{moneda || "Todas"}</span>
+                  <span>{moneda}</span>
                 </label>
               ))}
             </div>
@@ -232,21 +236,20 @@ export default function Filtros({
               <CampoPrecio
                 id={`${id}-pmin`}
                 etiqueta="Mínimo"
-                moneda={valores.moneda}
+                moneda={monedaPrecio}
+                referencia={preciosMoneda?.min}
                 valor={valores.precioMin}
                 onConfirmar={(precioMin) => onCambiar({ precioMin })}
               />
               <CampoPrecio
                 id={`${id}-pmax`}
                 etiqueta="Máximo"
-                moneda={valores.moneda}
+                moneda={monedaPrecio}
+                referencia={preciosMoneda?.max}
                 valor={valores.precioMax}
                 onConfirmar={(precioMax) => onCambiar({ precioMax })}
               />
             </div>
-            {!valores.moneda && (
-              <p className="filtros__ayuda">Elegí ARS o USD para filtrar por precio.</p>
-            )}
           </fieldset>
 
           <label className="filtros__interruptor">
@@ -266,7 +269,7 @@ export default function Filtros({
             type="button"
             className="filtros__boton filtros__boton--secundario"
             onClick={onLimpiar}
-            disabled={activos === 0}
+            disabled={!hayCambios}
           >
             Limpiar
           </button>
@@ -282,7 +285,9 @@ export default function Filtros({
 interface PropsCampoPrecio {
   id: string;
   etiqueta: string;
-  moneda: Moneda | "";
+  moneda: Moneda;
+  /** Precio de referencia de los datos (el más bajo o el más alto), para el placeholder. */
+  referencia?: number;
   valor?: number;
   onConfirmar: (valor: number | undefined) => void;
 }
@@ -291,7 +296,7 @@ interface PropsCampoPrecio {
  * Campo de monto: se aplica al salir del campo o con Enter, no en cada tecla,
  * para no llenar el historial del navegador mientras se escribe.
  */
-function CampoPrecio({ id, etiqueta, moneda, valor, onConfirmar }: PropsCampoPrecio) {
+function CampoPrecio({ id, etiqueta, moneda, referencia, valor, onConfirmar }: PropsCampoPrecio) {
   const ref = useRef<HTMLInputElement>(null);
   const mostrar = (n?: number) => (n === undefined ? "" : formatearNumero(n));
 
@@ -314,23 +319,20 @@ function CampoPrecio({ id, etiqueta, moneda, valor, onConfirmar }: PropsCampoPre
     <div className="filtros__campo">
       <label htmlFor={id}>
         {etiqueta}
-        {moneda && <span className="solo-lectores"> en {moneda}</span>}
+        <span className="solo-lectores"> en {moneda}</span>
       </label>
       <div className="filtros__monto">
-        {moneda && (
-          <span className="filtros__monto-moneda" aria-hidden="true">
-            {moneda}
-          </span>
-        )}
+        <span className="filtros__monto-moneda" aria-hidden="true">
+          {moneda}
+        </span>
         <input
           ref={ref}
           id={id}
           type="text"
           inputMode="numeric"
           autoComplete="off"
-          placeholder={moneda ? "Sin límite" : "—"}
+          placeholder={referencia === undefined ? "" : formatearNumero(referencia)}
           defaultValue={mostrar(valor)}
-          disabled={!moneda}
           onBlur={confirmar}
           onKeyDown={(e) => {
             if (e.key === "Enter") {

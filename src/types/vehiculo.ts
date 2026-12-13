@@ -56,6 +56,13 @@ export interface OpcionesFiltros {
   tipos: TipoVehiculo[];
   provincias: string[];
   monedas: Moneda[];
+  /**
+   * Moneda con más unidades disponibles; en caso de empate, la primera de `monedas`.
+   * Es la que muestra el filtro de precio al entrar o al limpiar.
+   */
+  monedaInicial: Moneda;
+  /** Precio más bajo y más alto de las unidades publicadas en cada moneda. */
+  preciosPorMoneda: Partial<Record<Moneda, { min: number; max: number }>>;
   /** Años con unidades, del más nuevo al más viejo. */
   anios: number[];
 }
