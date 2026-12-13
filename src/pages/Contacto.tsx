@@ -39,10 +39,10 @@ function validar(datos: DatosFormulario): Errores {
   if (datos.nombre.trim().length < 2) errores.nombre = "Escribí tu nombre.";
   if (datos.apellido.trim().length < 2) errores.apellido = "Escribí tu apellido.";
   if (!datos.email.trim()) errores.email = "Escribí tu email.";
-  else if (!normalizarEmail(datos.email)) errores.email = "Revisá el email: tiene que ser del tipo nombre@correo.com.";
+  else if (!normalizarEmail(datos.email)) errores.email = "Revisá el email (nombre@correo.com).";
   const digitos = datos.telefono.replace(/\D/g, "");
   if (datos.telefono.trim() && digitos.length < 8) {
-    errores.telefono = "Revisá el teléfono: incluí la característica (por ejemplo, 381 555 1234).";
+    errores.telefono = "Incluí la característica (381 555 1234).";
   }
   if (datos.mensaje.trim().length < 5) errores.mensaje = "Contanos en qué te podemos ayudar.";
   return errores;
@@ -116,14 +116,12 @@ export default function Contacto() {
     </label>
   );
 
-  const textoError = (campo: Campo) => {
-    const error = errorVisible(campo);
-    return error ? (
-      <p id={`${id}-${campo}-error`} className="contacto__error">
-        {error}
-      </p>
-    ) : null;
-  };
+  // El párrafo está siempre (vacío si no hay error) para reservar su lugar en el layout.
+  const textoError = (campo: Campo) => (
+    <p id={`${id}-${campo}-error`} className="contacto__error">
+      {errorVisible(campo)}
+    </p>
+  );
 
   return (
     <div ref={raizRef} className="contacto contenedor">
