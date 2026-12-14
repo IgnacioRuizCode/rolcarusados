@@ -12,13 +12,16 @@
 }
 
 /*
- * Más legibilidad en las calles de CARTO dark: sus nombres son texto oscuro con
- * halo claro, así que aclarar la capa los recorta mejor. Solo afecta a las
- * teselas: marcadores, popups y controles están en otros "panes" y no cambian.
- * Valores probados a zoom 14–16 (1× y 2×): 1.7 se lee bien sin aclarar el fondo.
+ * Base y etiquetas van en capas separadas para aclarar solo los nombres de calle.
+ * Los filtros se aplican a cada capa (className del TileLayer): marcadores,
+ * popups y controles están en otros panes y no cambian.
  */
-.mapa-sucursales .leaflet-tile-pane {
-  filter: brightness(1.7) contrast(1.15) saturate(0.9);
+.mapa-sucursales .mapa-sucursales__base {
+  filter: brightness(1.25) contrast(1.05);
+}
+
+.mapa-sucursales .mapa-sucursales__etiquetas {
+  filter: brightness(2.2) contrast(1.2);
 }
 
 /* ---------- Controles en tono oscuro ---------- */

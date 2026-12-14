@@ -64,17 +64,65 @@
   list-style: none;
 }
 
+/* Celular: la sucursal elegida sube al principio de la lista, justo debajo del mapa. */
+@media (max-width: 1023.98px) {
+  .sucursales__item--elegida {
+    order: -1;
+  }
+}
+
 @media (min-width: 1024px) {
   .sucursales__layout {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 2rem;
   }
 
+  /* Mapa y lista con el mismo alto: entran completos debajo de la navbar. */
+  .sucursales__mapa,
+  .sucursales__lista-zona {
+    height: clamp(460px, calc(100svh - var(--alto-navbar) - 3rem), 760px);
+  }
+
   .sucursales__mapa {
     position: sticky;
     top: calc(var(--alto-navbar) + 1.5rem);
-    height: calc(100svh - var(--alto-navbar) - 3rem);
-    min-height: 460px;
-    max-height: 760px;
+  }
+
+  /* Lista con scroll propio. El relleno evita que se corten el borde de la card
+     elegida y el contorno de foco. Al llegar al final, la rueda sigue con la página. */
+  .sucursales__lista-zona {
+    /* Contenedor de posición de los textos .solo-lectores (position: absolute) de las
+       cards: sin esto, el overflow no los recorta y los de las cards ocultas
+       estiran la página por debajo del footer. */
+    position: relative;
+    min-width: 0;
+    margin: -4px;
+    padding: 4px;
+    overflow-y: auto;
+    border-radius: var(--radio);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-borde) transparent;
+  }
+
+  .sucursales__lista-zona:focus-visible {
+    outline: 2px solid var(--color-foco);
+    outline-offset: 2px;
+  }
+
+  .sucursales__lista-zona::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sucursales__lista-zona::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--color-borde);
+  }
+
+  .sucursales__lista-zona::-webkit-scrollbar-thumb:hover {
+    background: var(--color-plata-oscuro);
+  }
+
+  .sucursales__lista-zona::-webkit-scrollbar-track {
+    background: transparent;
   }
 }
