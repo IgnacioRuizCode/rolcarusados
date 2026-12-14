@@ -313,6 +313,9 @@
 
 /* ---------- Resultado ---------- */
 .simulador__resultado {
+  /* Las columnas del detalle dependen del ancho de este recuadro, no de la pantalla
+     (en escritorio el simulador va en una columna angosta). */
+  container: resultado / inline-size;
   padding: 1.35rem 1.25rem;
   border-radius: var(--radio);
   background: var(--color-fondo);
@@ -366,28 +369,64 @@
   color: var(--color-texto-suave);
 }
 
+/*
+ * Detalle: los montos nunca se parten (nowrap); las columnas (1, 2 o 4) se eligen
+ * según el ancho del recuadro para que siempre entren. Cada tarjeta apila etiqueta
+ * y valor pegados abajo; como la grilla estira las tarjetas de una fila al mismo
+ * alto, todos los valores quedan en la misma línea aunque alguna etiqueta ocupe dos.
+ */
 .simulador__detalle {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
+  gap: 0.85rem;
   margin: 1.25rem 0 0;
   padding-top: 1.1rem;
   border-top: 1px solid var(--color-borde-suave);
 }
 
+.simulador__detalle > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
 .simulador__detalle dt {
+  min-width: 0;
   font-size: 0.66rem;
   font-weight: 600;
+  line-height: 1.4;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-texto-tenue);
 }
 
+/* Aclaración debajo de la etiqueta, sin mayúsculas para que se lea como nota. */
+.simulador__aclaracion {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
 .simulador__detalle dd {
-  margin: 0.2rem 0 0;
+  margin: 0;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+
+@container resultado (min-width: 20rem) {
+  .simulador__detalle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem 1.25rem;
+  }
+}
+
+@container resultado (min-width: 40rem) {
+  .simulador__detalle {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .simulador__invalido {
@@ -401,15 +440,18 @@
   color: var(--color-texto-tenue);
 }
 
-@media (min-width: 640px) {
-  .simulador__detalle {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+/*
+ * Botones de consulta: cada uno toma el ancho de su texto en una línea y, si los
+ * dos no entran lado a lado, se apilan (en vez de partir "Consultar financiación
+ * por WhatsApp" en dos renglones). Solo en pantallas muy angostas, donde un botón
+ * solo ya no entra, el texto se acomoda en dos líneas.
+ */
+.simulador .botones-contacto__acciones {
+  display: flex;
+  flex-wrap: wrap;
 }
 
-/* En escritorio el simulador comparte columna con la galería: 2 × 2 se lee mejor. */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .simulador__detalle {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+.simulador .botones-contacto__acciones > * {
+  flex: 1 1 max-content;
+  min-width: 0;
 }

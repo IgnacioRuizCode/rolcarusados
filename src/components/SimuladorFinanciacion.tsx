@@ -211,7 +211,11 @@ export default function SimuladorFinanciacion({ vehiculo, urlPublicacion }: Prop
                 <dd>{dinero(resultado.capital)}</dd>
               </div>
               <div>
-                <dt>Total a pagar</dt>
+                {/* El total incluye el anticipo (ver calcularCuota): se aclara para que cierre la cuenta. */}
+                <dt>
+                  Total a pagar
+                  <span className="simulador__aclaracion">(anticipo + cuotas)</span>
+                </dt>
                 <dd>{dinero(resultado.totalAPagar)}</dd>
               </div>
               <div>
