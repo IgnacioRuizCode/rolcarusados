@@ -19,7 +19,9 @@ function ControlScroll() {
     if (hash) {
       document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
     } else {
-      window.scrollTo(0, 0);
+      // Instantáneo aunque el CSS tenga scroll-behavior: smooth: la página nueva arranca
+      // arriba de una, y las que scrollean al cargar (Sucursales) miden desde ahí.
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     }
   }, [pathname, hash]);
 

@@ -5,12 +5,12 @@
  */
 import { useEffect, useRef, useState, type RefObject } from "react";
 import L, { type LatLngBoundsExpression, type Marker as MarcadorLeaflet } from "leaflet";
-import { AttributionControl, MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
+import { AttributionControl, MapContainer, Marker, Pane, Popup, TileLayer, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import iconoMarcador from "leaflet/dist/images/marker-icon.png";
 import iconoMarcador2x from "leaflet/dist/images/marker-icon-2x.png";
 import sombraMarcador from "leaflet/dist/images/marker-shadow.png";
-import { ATRIBUCION_TESELAS, URL_TESELAS } from "../config/mapa";
+import { ATRIBUCION_TESELAS, URL_TESELAS_BASE, URL_TESELAS_ETIQUETAS } from "../config/mapa";
 import type { Sucursal } from "../types/sucursal";
 import { atributosLink, etiquetaLink, linkComoLlegar } from "../utils/contacto";
 import "./MapaSucursales.css";
@@ -25,6 +25,21 @@ L.Icon.Default.mergeOptions({
 });
 
 const ZOOM_SUCURSAL = 15;
+
+/**
+ * Pane de las etiquetas: por encima de las teselas (tilePane, 200) y de las capas
+ * vectoriales (overlayPane, 400), y por debajo de sombras y marcadores (500 y 600).
+ * No recibe clics: el arrastre y los clics siguen llegando al mapa.
+ */
+const PANE_ETIQUETAS = "etiquetas";
+const ESTILO_PANE_ETIQUETAS = { zIndex: 450, pointerEvents: "none" } as const;
+
+/*
+ * Sin detectRetina: la URL ya pide teselas @2x en pantallas retina ({r}). Con
+ * detectRetina, Leaflet además pide el zoom siguiente a la mitad del tamaño y los
+ * nombres de calle quedan diminutos (probado a zoom 15 en 2×).
+ */
+const OPCIONES_TESELAS = { maxNativeZoom: 18, maxZoom: 20 } as const;
 
 interface Props {
   sucursales: readonly Sucursal[];
@@ -106,9 +121,9 @@ export default function MapaSucursales({ sucursales, seleccionada, onSeleccionar
         markerZoomAnimation={!menosMovimiento}
       >
         <TileLayer
-          url={URL_TESELAS}
-          maxNativeZoom={18}
-          maxZoom={20}
+          url={URL_TESELAS_BASE}
+          {...OPCIONES_TESELAS}
+          className="mapa-sucursales__base"
           attribution={ATRIBUCION_TESELAS}
           eventHandlers={{
             tileload: () => {
@@ -120,6 +135,9 @@ export default function MapaSucursales({ sucursales, seleccionada, onSeleccionar
             },
           }}
         />
+        <Pane name={PANE_ETIQUETAS} style={ESTILO_PANE_ETIQUETAS}>
+          <TileLayer url={URL_TESELAS_ETIQUETAS} {...OPCIONES_TESELAS} className="mapa-sucursales__etiquetas" />
+        </Pane>
         {/* Abajo a la izquierda: a la derecha quedan los botones flotantes del sitio. */}
         <AttributionControl position="bottomleft" prefix={false} />
 

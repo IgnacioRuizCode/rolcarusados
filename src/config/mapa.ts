@@ -1,5 +1,7 @@
 /**
- * Capas del mapa de sucursales: CARTO "dark_all" (raster).
+ * Capas del mapa de sucursales: CARTO oscuro (raster), en dos capas
+ * para poder aclarar los nombres de calle sin aclarar el fondo:
+ * "dark_nolabels" (base) y "dark_only_labels" (etiquetas, por encima).
  *
  * CARTO exige una API key: sin ella, las teselas llegan con la marca de agua
  * "API KEY REQUIRED". La key es gratis (se pide con un mail en
@@ -12,9 +14,12 @@ const clave = (import.meta.env.VITE_CARTO_API_KEY ?? "").trim();
 export const CARTO_API_KEY: string | undefined = clave || undefined;
 
 /** Plantilla de CARTO: la key va como `?key=` en cada tesela. */
-export const URL_TESELAS =
-  "https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png" +
+const urlTeselas = (estilo: string) =>
+  `https://basemaps.cartocdn.com/rastertiles/${estilo}/{z}/{x}/{y}{r}.png` +
   (CARTO_API_KEY ? `?key=${encodeURIComponent(CARTO_API_KEY)}` : "");
+
+export const URL_TESELAS_BASE = urlTeselas("dark_nolabels");
+export const URL_TESELAS_ETIQUETAS = urlTeselas("dark_only_labels");
 
 export const ATRIBUCION_TESELAS =
   '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attribution/">CARTO</a>';

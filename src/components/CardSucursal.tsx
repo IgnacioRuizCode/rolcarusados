@@ -32,6 +32,7 @@ export default function CardSucursal({ sucursal: s, seleccionada, onSeleccionar,
       className={`sucursal${seleccionada ? " sucursal--seleccionada" : ""}`}
       onClick={alTocar}
       aria-labelledby={`sucursal-${s.id}`}
+      aria-current={seleccionada ? "true" : undefined}
     >
       <header className="sucursal__cabecera">
         <h2 className="sucursal__nombre">
